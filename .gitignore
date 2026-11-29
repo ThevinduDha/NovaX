@@ -1,0 +1,61 @@
+# Node dependencies
+node_modules/
+
+# Local environment configuration
+.env
+.env.*
+.envrc
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+env/
+.virtualenv/
+virtualenv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and distribution output
+build/
+dist/
+out/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# Local IDE configuration
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+*.iml
+
+# Operating system and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+*~
+
+# Credentials and secrets
+.aws/
+.ssh/
+secrets/
+.secrets/
+credentials/
+.credentials/
+credentials.*
+secrets.*
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
