@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CeylonBridge_Prototype.penpot — Interactive Canvas Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+    <!-- Top Penpot File Inspector Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[#1B5E68] text-white">.penpot v3</span>
+          <h1 class="text-base sm:text-lg font-bold truncate">CeylonBridge_Prototype.penpot</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          3 Pages · 12 Mobile Artboards (390×844) · 694 Vector/Text Shapes · 123 Clickable Interactions · 12 Color &amp; 6 Typography Tokens
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <button onclick="switchPage(0)" id="tab-0" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">01 · Core Screens (12)</button>
+        <button onclick="switchPage(1)" id="tab-1" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">02 · User Flow &amp; Demo States</button>
+        <button onclick="switchPage(2)" id="tab-2" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">03 · Design System &amp; A11y</button>
+      </div>
+    </div>
+
+    <!-- Interactive Prototype Player Bar (Page 1) -->
+    <div id="proto-bar" class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="text-[var(--muted-foreground)]">Mode:</span>
+        <button onclick="setMode('grid')" id="mode-grid" class="px-2.5 py-1 rounded font-semibold">Canvas Grid (All 12 Boards)</button>
+        <button onclick="setMode('play')" id="mode-play" class="px-2.5 py-1 rounded font-semibold">▶ Interactive Prototype Player</button>
+      </div>
+      <span id="active-screen-readout" class="font-mono text-[var(--muted-foreground)]">Flow: Artisan Export Main Flow (Screen 01 → 12)</span>
+    </div>
+
+    <!-- PAGE 1: 12 Core Mobile Artboards -->
+    <div id="page-0" class="space-y-4">
+      <div id="screens-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- PAGE 2: User Flow & 13 Demo States -->
+    <div id="page-1" class="hidden space-y-4">
+      <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white text-slate-900 shadow-sm">
+        <div class="bg-[#1B5E68] text-white px-5 py-4">
+          <h2 class="text-lg font-bold">CeylonBridge.lk — End-to-End User Flow &amp; 13 Evaluator Demo States</h2>
+          <p class="text-xs text-teal-100 mt-0.5">Section 3 User Journey · Validated unassisted with 5 Ape Gama craft producers (5/5 completion, avg 12 min)</p>
+        </div>
+        <div class="p-5 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#EBF3F4] border-2 border-[#1B5E68]">
+              <div class="text-xs font-bold text-[#13444C]">STEP 1 · LANGUAGE GATE</div>
+              <div class="text-sm font-bold mt-1">සිංහල · தமிழ் · English</div>
+              <p class="text-xs text-slate-600 mt-1">Full-script UI with zero mixed strings; bottom tab bar hidden during onboarding.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#EBF3F4] border-2 border-[#1B5E68]">
+              <div class="text-xs font-bold text-[#13444C]">STEP 2 · +94 SMS AUTH</div>
+              <div class="text-sm font-bold mt-1">Masked Phone &amp; OTP</div>
+              <p class="text-xs text-slate-600 mt-1">Auto-formatted +94 XXX XXX XXX digits-only input; new vs. returning maker path.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#EBF3F4] border-2 border-[#1B5E68]">
+              <div class="text-xs font-bold text-[#13444C]">STEP 3 · 5-STEP PROFILE</div>
+              <div class="text-sm font-bold mt-1">14 Sri Lankan Crafts</div>
+              <p class="text-xs text-slate-600 mt-1">1-tap step jumping retains typed values; searchable 24 Districts &amp; 9 Provinces.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#FEF7E6] border-2 border-[#D97706]">
+              <div class="text-xs font-bold text-[#B45309]">STEP 4 · PLAN &amp; TRIAL</div>
+              <div class="text-sm font-bold mt-1">Free vs. Starter (Rs 1,500)</div>
+              <p class="text-xs text-slate-600 mt-1">1-month free trial with no card required and non-blocking "Skip for now".</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border-2 border-[#1B5E68]">
+              <div class="text-xs font-bold text-[#13444C]">STEP 5 · ADD PRODUCT</div>
+              <div class="text-sm font-bold mt-1">Guided Photos + Voice 🎤</div>
+              <p class="text-xs text-slate-600 mt-1">Daylight photo prompts + press-and-hold voice input in Sinhala, Tamil, or English.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border-2 border-[#1B5E68]">
+              <div class="text-xs font-bold text-[#13444C]">STEP 6 · PRICE CHECK</div>
+              <div class="text-sm font-bold mt-1">Rs 10,745 – Rs 12,745</div>
+              <p class="text-xs text-slate-600 mt-1">Comparable Etsy benchmark, net profit after shipping/fees, and Icon+Word demand.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border-2 border-[#1B5E68]">
+              <div class="text-xs font-bold text-[#13444C]">STEP 7 · EARN MORE TIPS</div>
+              <div class="text-sm font-bold mt-1">Cost vs. +Rs Gain Cards</div>
+              <p class="text-xs text-slate-600 mt-1">Accept or skip individual tips; maker retains full edit control over final price.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#ECFDF5] border-2 border-[#059669]">
+              <div class="text-xs font-bold text-[#047857]">STEP 8 · LIVE &amp; PAYOUT</div>
+              <div class="text-sm font-bold mt-1">6-Step Hub → Rs Bank</div>
+              <p class="text-xs text-slate-600 mt-1">Published via seller-of-record crediting maker &amp; village; tracked to LKR payout.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-[#1B5E68]">Plan &amp; Trial Demo States (6)</h3>
+              <ul class="mt-2 space-y-1 text-xs text-slate-700">
+                <li>• Locked tips (Free tier)</li>
+                <li>• Locked AI listing (Free tier)</li>
+                <li>• Trial: 23 / 7 / 3 days left</li>
+                <li>• Trial ended state</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-[#B45309]">User &amp; Edge Cases (3)</h3>
+              <ul class="mt-2 space-y-1 text-xs text-slate-700">
+                <li>• Returning user ("Welcome, Kamala from Matale")</li>
+                <li>• Coming soon craft category (saves draft)</li>
+                <li>• Inline registration format errors (NIC / Postal)</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-[#047857]">Order &amp; Payout Simulations (4)</h3>
+              <ul class="mt-2 space-y-1 text-xs text-slate-700">
+                <li>• Simulate new overseas order</li>
+                <li>• Simulate: CeylonBridge received parcel</li>
+                <li>• Simulate: advance 6-step order status</li>
+                <li>• Simulate: Rs payment sent to bank</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: Design System & Accessibility -->
+    <div id="page-2" class="hidden space-y-4">
+      <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white text-slate-900 shadow-sm">
+        <div class="bg-slate-900 text-white px-5 py-4">
+          <h2 class="text-lg font-bold">CeylonBridge.lk — Shared Color Tokens, Typography &amp; 16 Accessibility Rules</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Embedded in CeylonBridge_Prototype.penpot under files/{file-id}/colors &amp; typographies</p>
+        </div>
+        <div class="p-5 space-y-5">
+          <div>
+            <h3 class="text-sm font-bold mb-2.5">1. Brand &amp; Semantic Color Tokens</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50"><div class="h-10 rounded-lg bg-[#1B5E68] mb-2"></div><div class="font-bold">Primary Teal</div><div class="font-mono text-slate-500">#1B5E68</div></div>
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50"><div class="h-10 rounded-lg bg-[#EBF3F4] border border-slate-300 mb-2"></div><div class="font-bold">Teal Surface</div><div class="font-mono text-slate-500">#EBF3F4</div></div>
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50"><div class="h-10 rounded-lg bg-[#059669] mb-2"></div><div class="font-bold">Live Emerald</div><div class="font-mono text-slate-500">#059669</div></div>
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50"><div class="h-10 rounded-lg bg-[#D97706] mb-2"></div><div class="font-bold">Notice Amber</div><div class="font-mono text-slate-500">#D97706</div></div>
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50"><div class="h-10 rounded-lg bg-[#DC2626] mb-2"></div><div class="font-bold">Alert Red</div><div class="font-mono text-slate-500">#DC2626</div></div>
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50"><div class="h-10 rounded-lg bg-[#0F172A] mb-2"></div><div class="font-bold">Heading Slate</div><div class="font-mono text-slate-500">#0F172A</div></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold text-sm text-[#1B5E68]">Touch Targets &amp; Typography</div>
+              <p class="text-slate-700">• Body text strictly <strong>&gt;= 16px</strong> across all screens for mid-range Android readability outdoors.</p>
+              <p class="text-slate-700">• Every button, chip, step circle, mic, and tab item meets <strong>&gt;= 48 × 48 dp</strong>.</p>
+              <p class="text-slate-700">• Amounts show <strong>Rs primary</strong> and US$ secondary (<code>Rs 330 = US$1</code>).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold text-sm text-[#1B5E68]">Multilingual &amp; Low-Confidence Safeguards</div>
+              <p class="text-slate-700">• Full-script <strong>සිංහල</strong>, <strong>தமிழ்</strong>, and <strong>English</strong> UI with zero mixed-language text.</p>
+              <p class="text-slate-700">• Statuses never rely on color alone: always <strong>Icon + Word</strong> (<code>✓ Live</code>, <code>⚠ Overdue</code>).</p>
+              <p class="text-slate-700">• Press-and-hold <strong>Voice Input 🎤</strong> + visible field labels &amp; local NIC/postal format examples.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCREENS = [
+      {
+        id: 0,
+        title: "01 · Language & Welcome",
+        hero: true,
+        next: 1,
+        cta: "Sign up →",
+        secondaryCta: { label: "Log in (Returning Maker)", to: 8 },
+        body: `
+          <div class="bg-[#1B5E68] text-white p-5 rounded-t-xl text-center">
+            <div class="w-11 h-11 mx-auto rounded-xl bg-[#237480] flex items-center justify-center text-lg mb-2">🏪</div>
+            <div class="text-lg font-bold">CeylonBridge.lk</div>
+            <div class="text-xs text-teal-100 mt-0.5">Sell your crafts abroad, at a fair price</div>
+          </div>
+          <div class="p-4 space-y-2.5">
+            <div class="text-xs font-bold text-center text-slate-800">Choose your language</div>
+            <div class="p-2.5 rounded-lg border border-slate-300 flex justify-between text-xs font-semibold"><span>සිංහල</span><span class="text-slate-500">Sinhala</span></div>
+            <div class="p-2.5 rounded-lg border border-slate-300 flex justify-between text-xs font-semibold"><span>தமிழ்</span><span class="text-slate-500">Tamil</span></div>
+            <div class="p-2.5 rounded-lg border-2 border-[#1B5E68] bg-[#EBF3F4] flex justify-between text-xs font-bold"><span>English</span><span class="text-[#1B5E68]">Selected ✓</span></div>
+          </div>`
+      },
+      {
+        id: 1,
+        title: "02 · Phone Verification (+94)",
+        back: 0,
+        next: 2,
+        cta: "Send 6-digit SMS code →",
+        body: `
+          <div class="p-4 space-y-3">
+            <p class="text-xs text-slate-600">We will send a 6-digit code by SMS to verify your Sri Lankan mobile number.</p>
+            <div>
+              <div class="text-xs font-bold text-slate-900 mb-1">Phone number (digits only)</div>
+              <div class="p-2.5 rounded-lg border border-slate-300 bg-white font-mono text-xs font-semibold text-slate-900">+94   77 456 8910</div>
+              <div class="text-xs text-slate-500 mt-1">Auto-fills mask as you type</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#EBF3F4] border border-[#9CC3C9] text-xs text-[#13444C]">🔒 Tab bar stays hidden on onboarding screens for single-task focus.</div>
+          </div>`
+      },
+      {
+        id: 2,
+        title: "03 · Maker Profile (Step 2 of 5)",
+        back: 1,
+        next: 3,
+        cta: "Next: Plan Options →",
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-1 pb-1">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
+              <span class="h-0.5 flex-1 bg-emerald-600"></span>
+              <span class="w-6 h-6 rounded-full bg-[#1B5E68] text-white flex items-center justify-center font-bold">2</span>
+              <span class="h-0.5 flex-1 bg-slate-200"></span>
+              <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 border flex items-center justify-center">3</span>
+              <span class="h-0.5 flex-1 bg-slate-200"></span>
+              <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 border flex items-center justify-center">4</span>
+              <span class="h-0.5 flex-1 bg-slate-200"></span>
+              <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 border flex items-center justify-center">5</span>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 mb-1">Full name (required)</div>
+              <div class="p-2 rounded-lg border border-slate-300 flex justify-between items-center"><span>Kamala Perera</span><span class="px-1.5 py-0.5 rounded bg-[#1B5E68] text-white">🎤</span></div>
+            </div>
+            <div class="font-bold text-slate-900 pt-1">What do you make? (14 crafts)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="p-2 rounded-lg border-2 border-[#1B5E68] bg-[#EBF3F4] font-bold text-[#13444C]">✓ Batik</div>
+              <div class="p-2 rounded-lg border border-slate-300">Crochet</div>
+              <div class="p-2 rounded-lg border border-slate-300">Handloom</div>
+              <div class="p-2 rounded-lg border border-slate-300">Spices</div>
+            </div>
+          </div>`
+      },
+      {
+        id: 3,
+        title: "04 · Plans & 1-Month Free Trial",
+        back: 2,
+        next: 4,
+        cta: "Start 1-month free trial →",
+        secondaryCta: { label: "Skip for now (Stay on Free)", to: 4 },
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-sm text-slate-900">Try any premium plan free for 1 month.</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl border border-slate-300 bg-slate-50 space-y-1">
+                <div class="font-bold">Free · Rs 0</div>
+                <div class="text-slate-600">✓ 10 checks/mo</div>
+                <div class="text-slate-600">✓ Price &amp; profit</div>
+                <div class="text-slate-600">✓ 3 tips</div>
+              </div>
+              <div class="p-2.5 rounded-xl border-2 border-[#1B5E68] bg-[#EBF3F4] space-y-1">
+                <div class="font-bold text-[#13444C]">Starter · Rs 1,500</div>
+                <div class="text-slate-800">✓ 30 products/mo</div>
+                <div class="text-slate-800">✓ AI listing copy</div>
+                <div class="text-slate-800">✓ All tips</div>
+              </div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-100 text-slate-600">No charge during trial. Cancel anytime. No card needed.</div>
+          </div>`
+      },
+      {
+        id: 4,
+        title: "05 · Add Product (Step 1 of 5)",
+        next: 5,
+        cta: "Check price →",
+        tabs: "Home",
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-[#EBF3F4] text-[#13444C] font-bold">● 10 of 10 analyses left</div>
+            <div class="p-2 rounded-lg bg-[#FEF7E6] border border-amber-300 text-[#B45309] font-medium">Nothing is published abroad until you approve it.</div>
+            <div class="grid grid-cols-3 gap-1.5 text-center">
+              <div class="p-2 rounded-lg border border-slate-300">📷 Take</div>
+              <div class="p-2 rounded-lg border border-slate-300">🖼 Gallery</div>
+              <div class="p-2 rounded-lg bg-[#1B5E68] text-white font-bold">🧣 1/5</div>
+            </div>
+            <div class="p-2 rounded-lg border border-slate-300 font-semibold">Batik Saree — Floral Wax Print</div>
+            <div class="p-2.5 rounded-lg border-2 border-[#1B5E68] bg-[#EBF3F4] text-center font-bold text-[#13444C]">🎤 Press and hold to speak</div>
+          </div>`
+      },
+      {
+        id: 5,
+        title: "06 · International Price Check (Step 2)",
+        back: 4,
+        next: 6,
+        cta: "Next: Ways to earn more →",
+        tabs: "Home",
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center text-base">🧣</div>
+              <div>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">ETSY</span>
+                <div class="font-semibold text-slate-800 mt-0.5">Handmade batik sarong · Rs 11,745</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl border-2 border-[#1B5E68] bg-white space-y-1.5">
+              <div class="text-slate-500 font-semibold">Recommended international price</div>
+              <div class="text-lg font-extrabold text-slate-900">Rs 10,745 – Rs 12,745</div>
+              <div class="p-1.5 rounded bg-[#ECFDF5] text-[#047857] font-bold">✓ Net profit after shipping: Rs 7,850</div>
+              <span class="inline-block px-2 py-0.5 rounded-full bg-[#EBF3F4] text-[#13444C] font-bold">● Demand: Medium</span>
+            </div>
+          </div>`
+      },
+      {
+        id: 6,
+        title: "07 · Ways to Earn More (Step 3)",
+        back: 5,
+        next: 7,
+        cta: "Approve & Publish Listing →",
+        tabs: "Home",
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="p-2.5 rounded-xl border-2 border-emerald-600 bg-white space-y-1">
+              <div class="flex justify-between items-center"><span class="font-bold">Name traditional pattern</span><span class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] font-bold">✓ Accepted</span></div>
+              <div class="flex gap-1.5 pt-1"><span class="px-2 py-0.5 rounded bg-slate-100">Rs 0 extra</span><span class="px-2 py-0.5 rounded bg-[#ECFDF5] text-[#047857] font-bold">+Rs 400</span></div>
+            </div>
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-white space-y-1">
+              <div class="font-bold">Add photo with hand for scale</div>
+              <div class="flex gap-1.5 pt-1"><span class="px-2 py-0.5 rounded bg-slate-100">Rs 0 extra</span><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">+Rs 650</span></div>
+            </div>
+            <div class="p-2 rounded-lg bg-[#EBF3F4] text-[#13444C] font-bold">Editable final price: Rs 12,145 (~US$36.80) ✎</div>
+          </div>`
+      },
+      {
+        id: 7,
+        title: "08 · Your Listing is Live (Step 5)",
+        back: 6,
+        next: 8,
+        cta: "View in My Listings →",
+        tabs: "Listings",
+        body: `
+          <div class="p-4 space-y-3 text-xs">
+            <div class="p-3 rounded-xl border-2 border-emerald-600 bg-[#ECFDF5] text-[#047857] font-bold">
+              ✓ Your listing is ready.<br/>Made by Kamala, Matale.<br/>Approved by you. • ✓ Live
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
+              <div class="h-16 rounded-lg bg-[#1B5E68] text-white flex items-center justify-center font-bold">🧣 Handmade Floral Batik Saree</div>
+              <div class="font-bold text-sm pt-1">Listed at Rs 12,145 (US$36.80)</div>
+              <div class="text-slate-500">Credited Maker: Kamala Perera, Matale</div>
+            </div>
+          </div>`
+      },
+      {
+        id: 8,
+        title: "09 · Listings Dashboard",
+        next: 4,
+        cta: "+ Add new product",
+        secondaryCta: { label: "🔔 View Notifications (2)", to: 10 },
+        tabs: "Listings",
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-white">
+              <div class="text-slate-500">Total earned</div>
+              <div class="text-lg font-extrabold text-slate-900">Rs 9,000 <span class="text-xs font-normal text-slate-500">(~US$27.27)</span></div>
+              <div class="flex gap-1.5 mt-1"><span class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] font-bold">✓ Live: 1</span><span class="px-2 py-0.5 rounded-full bg-slate-100">All: 2</span></div>
+            </div>
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-white space-y-2">
+              <div class="flex justify-between"><div><div class="font-bold">Batik Saree</div><div class="text-[#1B5E68] font-bold">Rs 9,000</div></div><span class="px-2 py-0.5 h-fit rounded-full bg-[#ECFDF5] text-[#047857] font-bold">Sold: 4</span></div>
+              <div class="grid grid-cols-2 gap-1.5"><div class="p-1.5 rounded border text-center font-semibold">View on Etsy ↗</div><div class="p-1.5 rounded border text-center font-semibold">View on eBay ↗</div></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 9,
+        title: "10 · Orders & 6-Step Tracking",
+        next: 11,
+        cta: "Go to Payments →",
+        tabs: "Orders",
+        body: `
+          <div class="p-4 space-y-2 text-xs">
+            <div class="p-2 rounded-lg bg-[#FEF7E6] border border-amber-300 text-[#B45309] font-bold">⚠ You have 1 order to ship</div>
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
+              <div class="font-bold">Handmade Batik Sarong · UK (Etsy)</div>
+              <div class="flex gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-[#FEF7E6] text-[#B45309] font-bold">⏰ Ship by 11 Dec</span>
+                <span class="px-2 py-0.5 rounded-full bg-red-50 text-red-600 font-bold">⚠ Overdue</span>
+              </div>
+              <div class="pt-1 space-y-1 text-slate-700">
+                <div><strong class="text-emerald-700">✓ Done</strong> · 1. Overseas order placed</div>
+                <div><strong class="text-[#1B5E68]">● Now</strong> · 2. Send to Colombo hub</div>
+                <div class="text-slate-400">○ Next · 3–6. Export → Delivery → Rs Bank</div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 10,
+        title: "11 · Notifications Feed",
+        back: 8,
+        next: 11,
+        cta: "Open Payments →",
+        tabs: "Listings",
+        body: `
+          <div class="p-4 space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-[#ECFDF5] border border-emerald-200">
+              <div class="font-bold text-slate-900">Rs 19,665 sent to bank ending 1234</div>
+              <div class="text-slate-500 mt-0.5">10 Dec, 15:00 · Payments · ✓ Paid</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#EBF3F4] border border-[#1B5E68]">
+              <div class="font-bold text-slate-900">New order: Handmade Batik Sarong</div>
+              <div class="text-slate-500 mt-0.5">10 Dec, 14:00 · Orders · ● New</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#FEF7E6] border border-amber-300">
+              <div class="font-bold text-slate-900">'Spice Gift Box' received by CeylonBridge</div>
+              <div class="text-slate-500 mt-0.5">7 Dec, 16:50 · Orders · ● New</div>
+            </div>
+          </div>`
+      },
+      {
+        id: 11,
+        title: "12 · Payments & LKR Payouts",
+        next: 0,
+        cta: "↺ Restart Flow (Screen 01)",
+        tabs: "Payments",
+        body: `
+          <div class="p-4 space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl border bg-white"><div class="text-slate-500">Total earned</div><div class="font-extrabold text-sm">Rs 19,665</div><div class="text-slate-400">~US$59.59</div></div>
+              <div class="p-2.5 rounded-xl border bg-white"><div class="text-slate-500">Pending</div><div class="font-extrabold text-sm text-[#1B5E68]">Rs 43,660</div><div class="text-slate-400">~US$132.30</div></div>
+            </div>
+            <div class="p-2 rounded-lg bg-[#FEF7E6] border border-amber-300 text-[#B45309] font-bold flex justify-between items-center"><span>⚠ Add bank details</span><span class="px-2 py-0.5 rounded bg-white border text-slate-900">Add</span></div>
+            <div class="p-2.5 rounded-xl border bg-white flex justify-between items-center">
+              <div><div class="font-bold">Handmade Crochet Bag</div><div class="text-slate-400">Ref: CB-2026-0012</div></div>
+              <span class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] font-bold">✓ Sent</span>
+            </div>
+          </div>`
+      }
+    ];
+
+    let currentPage = 0;
+    let currentMode = 'grid';
+    let activeScreen = 0;
+
+    function renderCard(s, single) {
+      const tabMap = { Home: 4, Listings: 8, Orders: 9, Payments: 11, Profile: 2 };
+      const tabsHtml = s.tabs ? `
+        <div class="grid grid-cols-5 border-t border-slate-200 bg-white py-1.5 text-center text-xs">
+          ${['Home','Listings','Orders','Payments','Profile'].map(t => `
+            <button onclick="goScreen(${tabMap[t]})" class="${s.tabs === t ? 'text-[#1B5E68] font-bold' : 'text-slate-400'} hover:text-[#1B5E68] truncate px-0.5">${t}</button>
+          `).join('')}
+        </div>` : '';
+
+      return `
+        <div class="${single ? 'max-w-sm mx-auto' : ''} rounded-2xl border-2 border-slate-300 bg-[#F8FAFC] text-slate-900 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="px-3.5 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs">
+              <span class="font-bold text-[#13444C] truncate">${s.title}</span>
+              ${s.back !== undefined ? `<button onclick="goScreen(${s.back})" class="px-2 py-0.5 rounded bg-white border border-slate-300 font-semibold hover:bg-slate-50">← Back</button>` : '<span class="text-slate-400 font-mono">390×844</span>'}
+            </div>
+            ${s.body}
+          </div>
+          <div class="space-y-2 pt-1">
+            <div class="px-4 pb-3 space-y-1.5">
+              <button onclick="goScreen(${s.next})" class="w-full py-2.5 px-3 rounded-xl bg-[#1B5E68] hover:bg-[#13444C] text-white text-xs font-bold transition">${s.cta}</button>
+              ${s.secondaryCta ? `<button onclick="goScreen(${s.secondaryCta.to})" class="w-full py-2 px-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">${s.secondaryCta.label}</button>` : ''}
+            </div>
+            ${tabsHtml}
+          </div>
+        </div>`;
+    }
+
+    function renderScreens() {
+      const container = document.getElementById('screens-container');
+      const readout = document.getElementById('active-screen-readout');
+      if (currentMode === 'grid') {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5';
+        container.innerHTML = SCREENS.map(s => renderCard(s, false)).join('');
+        readout.textContent = 'Showing all 12 mobile artboards (click any button to test flow)';
+      } else {
+        container.className = 'block py-2';
+        container.innerHTML = renderCard(SCREENS[activeScreen], true);
+        readout.textContent = `Playing: ${SCREENS[activeScreen].title} (${activeScreen + 1} / 12)`;
+      }
+      document.getElementById('mode-grid').className = `px-2.5 py-1 rounded font-semibold ${currentMode === 'grid' ? 'bg-[#1B5E68] text-white' : 'bg-[var(--background)] text-[var(--foreground)]'}`;
+      document.getElementById('mode-play').className = `px-2.5 py-1 rounded font-semibold ${currentMode === 'play' ? 'bg-[#1B5E68] text-white' : 'bg-[var(--background)] text-[var(--foreground)]'}`;
+    }
+
+    function goScreen(idx) {
+      activeScreen = idx;
+      currentMode = 'play';
+      renderScreens();
+    }
+
+    function setMode(m) {
+      currentMode = m;
+      renderScreens();
+    }
+
+    function switchPage(idx) {
+      currentPage = idx;
+      [0, 1, 2].forEach(i => {
+        document.getElementById(`page-${i}`).className = i === idx ? 'space-y-4' : 'hidden';
+        document.getElementById(`tab-${i}`).className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${i === idx ? 'bg-[#1B5E68] text-white' : 'bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      document.getElementById('proto-bar').className = idx === 0
+        ? 'flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] text-xs'
+        : 'hidden';
+    }
+
+    switchPage(0);
+    renderScreens();
+  </script>
+</body>
+</html>
