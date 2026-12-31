@@ -19,10 +19,39 @@
 .journey [aria-current]{font-weight:bold;color:var(--teal)}
 .journey [aria-current] b{color:white;background:var(--teal)}
 
-/* The comparison list shares the mobile shell and navigation width. */
+/* Keep the wider shell and navigation scoped to comparison results. */
 .sample-section {margin:28px 0 22px}
 .sample-section h2 {margin-bottom:16px}
 .sample-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+
+@media (max-width: 380px) {
+  .shell:has(.sample-section) .header {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 720px) {
+  .shell:has(.sample-section),
+  .shell:has(.sample-section) .nav {
+    max-width: 760px;
+  }
+
+  .sample-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell:has(.sample-section),
+  .shell:has(.sample-section) .nav {
+    max-width: 1080px;
+  }
+
+  .sample-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .sample-card {min-width:0;background:white;border-radius:16px;border:1px solid var(--border);box-shadow:0 5px 18px #17333209;overflow:hidden}
 .sample-trigger {
   display:grid;
