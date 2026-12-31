@@ -59,3 +59,28 @@ service-account*.json
 *.key
 *.p12
 *.pfx
+
+# Next.js and TypeScript generated files
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local SQLite databases and sidecars
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Test output and local package cache
+coverage/
+playwright-report/
+test-results/
+.npm-cache/
