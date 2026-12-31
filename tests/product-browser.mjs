@@ -48,8 +48,8 @@ try {
     ),
   );
   await page.getByRole('link', { name: 'Improve the listing' }).click();
-  await page.getByText(/Member 3 integration/).waitFor();
-  await page.getByRole('heading', { name: 'Green tea' }).waitFor();
+  await page.getByRole('heading', { name: 'Ways to earn more' }).waitFor();
+  await page.getByRole('heading', { name: 'Green tea', exact: true }).waitFor();
   assert.match(page.url(), /improvements\/.+\?analysisId=.+/);
   await page.getByRole('link', { name: 'Back' }).click();
   await page.getByText(/Costs exceed/).waitFor();
@@ -105,7 +105,7 @@ try {
     await cards.evaluateAll(
       (els) => new Set(els.map((el) => el.offsetLeft)).size,
     ),
-    3,
+    1,
   );
   if (process.env.CATALOG_SCREENSHOT)
     await page
