@@ -1,3 +1,4 @@
+import {listingApi} from '@/lib/listings';
 import {products} from '@/lib/products';
 import {NextRequest,NextResponse} from 'next/server';
 import bcrypt from 'bcryptjs';
@@ -40,6 +41,7 @@ async function handle(req:NextRequest,ctx:Ctx){
   }
   if(action==='auth/me'&&req.method==='GET')return ok(await getCurrentUser());
   if(action==='auth/logout'&&req.method==='POST'){await logout();return ok();}
+  if(['listing-drafts','listings','m'].includes(action.split('/')[0]))return ok(await listingApi(req,action));
   const user=await requireAuth();
   if(['products','analyses'].includes(action.split('/')[0])){
    const owner=req.headers.get('X-Producer-Id');
@@ -78,6 +80,8 @@ async function handle(req:NextRequest,ctx:Ctx){
   const msg=(e as Error).message;
   if(e instanceof SyntaxError)return fail('invalid');
   if(code==='P2025')return fail('stale',409);
+  if(['analysisChanged','publishedAlready','stale'].includes(msg))return fail(msg,409);
+  if(msg==='listingInvalid'||msg==='rulesMissing')return fail(msg);
   if(msg==='notFound')return fail(msg,404);
   if(['quotaExceeded','badPhoto','noSamples'].includes(msg))return fail(msg,400);
   if(msg==='unauthorized')return fail(msg,401);
