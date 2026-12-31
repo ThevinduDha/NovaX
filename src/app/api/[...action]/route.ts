@@ -1,3 +1,4 @@
+import {products} from '@/lib/products';
 import {NextRequest,NextResponse} from 'next/server';
 import bcrypt from 'bcryptjs';
 import {db} from '@/lib/db';
@@ -40,6 +41,12 @@ async function handle(req:NextRequest,ctx:Ctx){
   if(action==='auth/me'&&req.method==='GET')return ok(await getCurrentUser());
   if(action==='auth/logout'&&req.method==='POST'){await logout();return ok();}
   const user=await requireAuth();
+  if(['products','analyses'].includes(action.split('/')[0])){
+   const owner=req.headers.get('X-Producer-Id');
+   if((owner&&owner!==user.id)||user.role!=='PRODUCER')return fail('forbidden',403);
+   const result=await products(req,action,user.id);
+   return result instanceof Response?result:ok(result);
+  }
   if(action==='profile'&&req.method==='GET')return ok(user);
   if(action==='profile'&&req.method==='PATCH'){
    const body=await req.json();const {categories,...p}=profileSchema.parse(body.profile);
@@ -69,6 +76,10 @@ async function handle(req:NextRequest,ctx:Ctx){
   if(e instanceof ZodError)return fail('invalid',400,e.issues.map(x=>({path:x.path.join('.'),message:x.message})));
   const code=(e as {code?:string}).code;if(code==='P2002')return fail('duplicate',409);
   const msg=(e as Error).message;
+  if(e instanceof SyntaxError)return fail('invalid');
+  if(code==='P2025')return fail('stale',409);
+  if(msg==='notFound')return fail(msg,404);
+  if(['quotaExceeded','badPhoto','noSamples'].includes(msg))return fail(msg,400);
   if(msg==='unauthorized')return fail(msg,401);
   if(msg==='forbidden')return fail(msg,403);
   if(msg==='payoutUnavailable')return fail(msg,503);
@@ -79,3 +90,4 @@ async function handle(req:NextRequest,ctx:Ctx){
 export const GET=handle;
 export const POST=handle;
 export const PATCH=handle;
+export const DELETE=handle;
