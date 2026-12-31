@@ -4,11 +4,12 @@
 
 ## CeylonBridge.lk
 
-CeylonBridge.lk is a mobile-first portal for Sri Lankan producers who want to sell their products abroad. The current implementation covers producer account setup and profile management.
+CeylonBridge.lk is a mobile-first portal for Sri Lankan producers who want to sell their products abroad. The current implementation covers producer accounts, profile management, product drafts and illustrative market analysis.
 
 - Choose English, Sinhala, or Tamil and complete a five-step producer registration.
 - Sign in by email or Sri Lankan mobile number, edit the producer profile, and sign out.
 - View the analysis allowance on the dashboard, compare plans, and start a one-time simulated Starter or Premium trial.
+- Add up to three photos, save a product and check sample international prices, fees, profit and simulated demand. See [Member 2 implementation](docs/submission-4/MEMBER_2_IMPLEMENTATION.md).
 - Optionally record fictional payout details. An encryption key is required to accept sensitive account or identity fields.
 
 ## Technology and prerequisites
@@ -87,7 +88,7 @@ Set `CHROMIUM_PATH` to your Chrome or Chromium executable. If neither is install
 
 ## Architecture and repository layout
 
-Next.js renders the pages and serves the JSON API in the same Node.js process. The React client calls same-origin endpoints. Server code validates inputs, resolves the session cookie against SQLite, and uses Prisma to read and update profiles, subscriptions, and quota. Product analysis can use the shared quota service when that feature is integrated.
+Next.js renders the pages and serves the JSON API in the same Node.js process. The React client calls same-origin endpoints. Server code validates inputs, resolves the session cookie against SQLite, and uses Prisma to read and update profiles, subscriptions, and quota. Each new product analysis uses the shared quota service in the same transaction as the saved result.
 
 | Path | Contents |
 | --- | --- |
@@ -108,8 +109,14 @@ Next.js renders the pages and serves the JSON API in the same Node.js process. T
 
 ## Known limitations and pending features
 
-- The dashboard shows quota. Product intake and analysis, AI listing generation and publishing, orders, payments, and notifications are pending or shown as placeholders. Plan trials are simulated.
+- The dashboard shows quota and product intake. Prices use sample data. AI listing generation and publishing, orders, payments, and notifications are pending or shown as placeholders. Plan trials are simulated.
 - Registration state lasts while navigating the wizard. Reloading clears unfinished registration. Speech recognition depends on browser support, and Sinhala and Tamil wording still needs native-speaker review.
 - The test setup uses local SQLite and in-process login throttling. A hosted demo needs persistent storage and HTTPS configuration.
 - Phase 2 found that malformed JSON returns HTTP 500 and that unlimited plan tips serialize as `null`. In both Phase 2 and the NovaX clean install, the first Windows `db:setup` attempt exited with a blank schema-engine error. The same command succeeded on a retry with temporary `RUST_LOG=info` and `DEBUG=prisma:*` in a local development shell. Retry setup before seeding if this recurs. The cause remains unconfirmed.
 - The final hosted application and `docs/submission-4/demo-video.txt` are pending.
+
+## Product analysis on an existing installation
+
+Run `npm run db:setup` to extend the SQLite schema and `node seed/comparables.cjs` to upsert only the 160 sample listings. The full `npm run db:seed` includes those listings and the fictional accounts. Restart Next.js after regenerating Prisma Client. Keep the ignored `product-uploads/` directory and the SQLite database on persistent storage together.
+
+Use Home to save a draft or check a price. Expand Saved products to resume work or reopen the last analysis. The proposed Member 3 route currently verifies the saved analysis and displays an integration placeholder.

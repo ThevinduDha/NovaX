@@ -9,3 +9,14 @@
 - No hosted deployment or Docker release yet.
 - Custom UI components were used instead of imported shadcn/ui components; forms use React state and shared Zod schemas rather than React Hook Form controllers.
 - The browser smoke test is supplied but could not execute in this environment because browser binaries were unavailable and download returned HTTP 403.
+
+## Member 2 update
+
+Home now supports product drafts and sample market analysis. The original checkpoint above describes the earlier state. The following limitations apply to the product workflow.
+
+- The 160 examples use fictional prices and original AI-generated product images. Similar variants can share an image. Sinhala and Tamil previews use shorter localized summaries. No live listings, transactions, image scoring or verified forecasts are involved. Exchange rates, fees, shipping, demand and sales ranges are illustrative.
+- The interface supports three languages. Keyword mapping covers a small vocabulary. Native-speaker review remains advisable.
+- Offline saves queue product fields in local browser storage while Home is open. Photos require a connection. There is no offline cold start or background worker. Avoid sensitive details in product text on shared devices.
+- A single server needs persistent SQLite and upload storage. Removed photos are retained on disk to support historical analyses. There is no retention cleanup job.
+- The improvement route validates both identifiers and displays a placeholder. Member 3 must confirm the route. Listing generation, publishing, orders and payments remain outside this implementation.
+- Chromium checks ran for this update. The initial build used Webpack after a worker socket restriction. The v2 matching update passed the default Turbopack build.
