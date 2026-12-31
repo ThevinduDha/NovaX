@@ -19,6 +19,8 @@ model User {
   subscription Subscription?
   usage UsageCounter[]
   events AnalysisUsageEvent[]
+  products Product[]
+  analyses PriceAnalysis[]
 }
 model Session {
   id String @id @default(cuid())
@@ -95,4 +97,94 @@ model AnalysisUsageEvent {
   usageMonth String
   createdAt DateTime @default(now())
   @@unique([userId, analysisId])
+}
+
+model Product {
+  id String @id @default(uuid())
+  producerId String
+  producer User @relation(fields:[producerId], references:[id])
+  title String
+  categoryId String
+  description String
+  materials String
+  originalPriceLKR Float?
+  productionCostLKR Float?
+  status String @default("draft")
+  revision Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  photos ProductPhoto[]
+  analyses PriceAnalysis[]
+  @@unique([id,producerId])
+  @@index([producerId,updatedAt])
+}
+
+model ProductPhoto {
+  id String @id @default(uuid())
+  productId String
+  product Product @relation(fields:[productId],references:[id])
+  storagePath String @unique
+  mimeType String
+  displayOrder Int
+  removed Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@unique([productId,displayOrder])
+}
+
+model ComparableListing {
+  id String @id
+  categoryId String
+  title String
+  marketplace String
+  priceUSD Float
+  keywords String
+  matchTitle String?
+  description String @default("")
+  materials String
+  size String
+  imagePath String
+  sourceUrl String?
+  sample Boolean @default(true)
+  matches AnalysisMatch[]
+  @@index([categoryId])
+}
+
+model PriceAnalysis {
+  id String @id @default(uuid())
+  productId String
+  producerId String
+  producer User @relation(fields:[producerId], references:[id])
+  product Product @relation(fields:[productId,producerId],references:[id,producerId])
+  revision Int
+  snapshot Json
+  originalPriceLKR Float
+  productionCostLKR Float
+  lowerPriceLKR Float
+  upperPriceLKR Float
+  recommendedPriceLKR Float
+  estimatedFeeLKR Float
+  estimatedShippingLKR Float
+  estimatedProfitLKR Float
+  exchangeRate Float
+  feeRate Float
+  demand String
+  monthlySales String
+  recommendedMarketplace String
+  explanation String
+  algorithmVersion String
+  createdAt DateTime @default(now())
+  matches AnalysisMatch[]
+  @@unique([productId,revision])
+  @@index([producerId,createdAt])
+}
+
+model AnalysisMatch {
+  analysisId String
+  listingId String
+  analysis PriceAnalysis @relation(fields:[analysisId],references:[id])
+  listing ComparableListing @relation(fields:[listingId],references:[id])
+  score Float
+  reasons String
+  @@id([analysisId,listingId])
+  @@index([listingId])
 }
