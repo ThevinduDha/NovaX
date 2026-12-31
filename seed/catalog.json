@@ -1,0 +1,442 @@
+{
+  "cotton scarf": {
+    "photo": "indigo-scarf",
+    "title": "Indigo Cotton Batik Scarf",
+    "description": "A soft printed scarf for wrapping loosely around the neck."
+  },
+  "silk shawl": {
+    "photo": "shawl",
+    "title": "Rust Silk Batik Shawl",
+    "description": "A wide silk wrap with contrasting wax-resist motifs."
+  },
+  "cotton wall hanging": {
+    "photo": "elephant-hanging",
+    "title": "Elephant Batik Wall Hanging",
+    "description": "A cotton textile panel with a decorative elephant motif."
+  },
+  "linen table runner": {
+    "photo": "runner",
+    "title": "Batik Linen Table Runner",
+    "description": "A narrow patterned textile for the centre of a dining table."
+  },
+  "cotton tote bag": {
+    "photo": "tote",
+    "title": "Openwork Cotton Crochet Tote Bag",
+    "description": "A roomy tote with a repeating stitch pattern and twin handles."
+  },
+  "wool baby blanket": {
+    "photo": "blanket",
+    "title": "Pastel Crochet Baby Blanket",
+    "description": "Soft bands of colour alternate across the folded wool blanket."
+  },
+  "acrylic toy bear": {
+    "photo": "bear",
+    "title": "Crochet Teddy Bear Toy",
+    "description": "A small stitched bear with a rounded muzzle and ears."
+  },
+  "cotton lace mat": {
+    "photo": "mat",
+    "title": "Round Cotton Crochet Lace Mat",
+    "description": "An intricate openwork border surrounds a circular centre."
+  },
+  "kaduru painted mask": {
+    "photo": "painted-mask",
+    "title": "Hand-painted Kaduru Mask",
+    "description": "Bright colours highlight the carved facial features."
+  },
+  "teak elephant carving": {
+    "photo": "elephant",
+    "title": "Carved Teak Elephant Figurine",
+    "description": "A small standing elephant with detailed ears and trunk."
+  },
+  "mahogany bowl": {
+    "photo": "wood-bowl",
+    "title": "Polished Mahogany Bowl",
+    "description": "A rounded rim reveals the natural grain of the wood."
+  },
+  "coconut wood spoon": {
+    "photo": "spoon",
+    "title": "Coconut Wood Serving Spoon",
+    "description": "A smooth handle leads into a shallow carved scoop."
+  },
+  "clay vase": {
+    "photo": "vase",
+    "title": "Tall Clay Vase",
+    "description": "A flared rim and gently rounded shoulders frame a narrow neck."
+  },
+  "terracotta planter": {
+    "photo": "planter",
+    "title": "Terracotta Planter with Saucer",
+    "description": "A simple rimmed pot rests on a matching clay saucer."
+  },
+  "stoneware bowl": {
+    "photo": "bowl",
+    "title": "Speckled Stoneware Bowl",
+    "description": "A gently curved bowl with a contrasting speckled glaze."
+  },
+  "ceramic cup": {
+    "photo": "cup",
+    "title": "Blue Glazed Ceramic Cup",
+    "description": "A rounded handle complements the mottled blue glaze."
+  },
+  "silver chain necklace": {
+    "photo": "chain",
+    "title": "Fine Silver Chain Necklace",
+    "description": "Small linked sections form a delicate chain."
+  },
+  "brass bead bracelet": {
+    "photo": "beads",
+    "title": "Brass Bead Bracelet",
+    "description": "Rounded brass beads form a warm metallic band."
+  },
+  "copper pendant": {
+    "photo": "pendant",
+    "title": "Copper Pendant on Cord",
+    "description": "A warm copper centrepiece hangs from a simple cord."
+  },
+  "pearl necklace": {
+    "photo": "pearls",
+    "title": "Classic Pearl Necklace",
+    "description": "A strand of light pearls with a soft lustre."
+  },
+  "cinnamon sticks": {
+    "photo": "sticks",
+    "title": "Ceylon Cinnamon Sticks",
+    "description": "A bundle of rolled cinnamon bark for steeping or cooking."
+  },
+  "black pepper seeds": {
+    "photo": "pepper",
+    "title": "Whole Black Peppercorns",
+    "description": "Dried black pepper seeds for grinding as needed."
+  },
+  "turmeric powder": {
+    "photo": "turmeric",
+    "title": "Ground Turmeric Powder",
+    "description": "Fine golden powder for curries and spice blends."
+  },
+  "cardamom pods": {
+    "photo": "cardamom",
+    "title": "Whole Green Cardamom Pods",
+    "description": "Green pods hold small aromatic seeds."
+  },
+  "black breakfast tea": {
+    "photo": "breakfast",
+    "title": "Loose Black Breakfast Tea",
+    "description": "Dark loose leaves for a full-bodied morning brew."
+  },
+  "green loose tea": {
+    "photo": "green",
+    "title": "Loose Green Tea Leaves",
+    "description": "A loose-leaf tea with a natural green colour."
+  },
+  "white silver tips": {
+    "photo": "tips",
+    "title": "White Tea Silver Tips",
+    "description": "Pale, slender tea buds with a delicate silvery surface."
+  },
+  "black ginger tea": {
+    "photo": "ginger",
+    "title": "Black Ginger Tea",
+    "description": "Dark tea leaves blended with dried ginger pieces."
+  },
+  "neem soap": {
+    "photo": "neem",
+    "title": "Botanical Neem Soap",
+    "description": "A green soap bar shown with neem leaves."
+  },
+  "aloe balm": {
+    "photo": "balm",
+    "title": "Aloe Balm in a Tin",
+    "description": "A soft balm presented in a small round tin."
+  },
+  "moringa powder": {
+    "photo": "moringa-leaf",
+    "title": "Green Moringa Powder",
+    "description": "Bright green powder shown alongside the whole leaves."
+  },
+  "sandalwood soap": {
+    "photo": "sandal",
+    "title": "Sandalwood Soap Bar",
+    "description": "A warm beige bar shown with sandalwood chips."
+  },
+  "reed woven basket": {
+    "photo": "basket",
+    "title": "Oval Woven Reed Basket",
+    "description": "An oval body with a textured woven edge."
+  },
+  "leather wallet": {
+    "photo": "wallet",
+    "title": "Leather Bifold Wallet",
+    "description": "A compact folding wallet with stitched edges."
+  },
+  "paper notebook": {
+    "photo": "notebook",
+    "title": "Handbound Paper Notebook",
+    "description": "A kraft cover protects the bound paper pages."
+  },
+  "jute shopping bag": {
+    "photo": "shopping",
+    "title": "Woven Jute Shopping Bag",
+    "description": "A roomy shopping tote with a coarse natural weave."
+  },
+  "cotton batik saree": {
+    "photo": "teal-saree",
+    "title": "Teal Cotton Batik Saree",
+    "description": "Ivory vines trail across deep teal cotton with a patterned border."
+  },
+  "cotton floral batik sari": {
+    "photo": "jasmine-saree",
+    "title": "Jasmine Cotton Batik Saree",
+    "description": "Cream flowers cover the red field and contrast with the broad hem."
+  },
+  "cotton indigo batik saree": {
+    "photo": "indigo-saree",
+    "title": "Indigo Cotton Batik Saree",
+    "description": "Small resist-dyed dots form a repeating pattern on indigo cotton."
+  },
+  "cotton handprinted batik saree": {
+    "photo": "rust-saree",
+    "title": "Handprinted Cotton Batik Saree",
+    "description": "Leaf motifs run diagonally across a warm rust background."
+  },
+  "cotton lotus batik sari": {
+    "photo": "lotus-saree",
+    "title": "Lotus Cotton Batik Saree",
+    "description": "A large lotus motif stands out against soft pink folds."
+  },
+  "silk batik saree": {
+    "photo": "maroon-saree",
+    "title": "Maroon Silk Batik Saree",
+    "description": "A gold-toned border frames the richly patterned silk."
+  },
+  "silk peacock batik sari": {
+    "photo": "peacock-saree",
+    "title": "Peacock Silk Batik Saree",
+    "description": "Long peacock feather motifs sweep across blue and green silk."
+  },
+  "silk floral batik saree": {
+    "photo": "floral-saree",
+    "title": "Golden Floral Silk Batik Saree",
+    "description": "Red blossoms accent the golden fabric and draped shoulder panel."
+  },
+  "silk traditional batik saree": {
+    "photo": "purple-saree",
+    "title": "Traditional Silk Batik Saree",
+    "description": "An ornate border complements the deep purple silk."
+  },
+  "cotton batik shirt": {
+    "photo": "blue-shirt",
+    "title": "Blue Cotton Batik Shirt",
+    "description": "Short sleeves and a button front give this shirt a relaxed shape."
+  },
+  "linen batik shirt": {
+    "photo": "linen-shirt",
+    "title": "Natural Linen Batik Shirt",
+    "description": "A light short-sleeved shirt with subtle printed detail."
+  },
+  "cotton batik dress": {
+    "photo": "coral-dress",
+    "title": "Coral Cotton Batik Dress",
+    "description": "A sleeveless summer dress with a flowing printed skirt."
+  },
+  "silk batik dress": {
+    "photo": "coral-dress",
+    "title": "Coral Silk Batik Dress",
+    "description": "A sleeveless summer dress with a flowing printed skirt."
+  },
+  "cotton batik sarong": {
+    "photo": "sarong",
+    "title": "Teal Cotton Batik Sarong",
+    "description": "A patterned cotton length designed to wrap at the waist."
+  },
+  "cotton batik beach sarong": {
+    "photo": "sarong",
+    "title": "Teal Cotton Batik Beach Sarong",
+    "description": "A patterned cotton length designed to wrap at the waist."
+  },
+  "silk batik scarf": {
+    "photo": "gold-scarf",
+    "title": "Golden Silk Batik Scarf",
+    "description": "A light silk scarf with a warm yellow ground."
+  },
+  "cotton batik wall hanging": {
+    "photo": "leaf-hanging",
+    "title": "Tropical Leaf Batik Wall Hanging",
+    "description": "A suspended cotton panel with a botanical print."
+  },
+  "cotton crochet shoulder bag": {
+    "photo": "shoulder",
+    "title": "Marigold Crochet Shoulder Bag",
+    "description": "A curved cotton bag with a single long shoulder strap."
+  },
+  "jute crochet market bag": {
+    "photo": "market",
+    "title": "Jute Crochet Market Bag",
+    "description": "An open mesh design expands around groceries and produce."
+  },
+  "cotton crochet bucket bag": {
+    "photo": "bucket",
+    "title": "Blue Crochet Bucket Bag",
+    "description": "A drawstring top and tassels finish the textured cotton body."
+  },
+  "wool crochet beanie": {
+    "photo": "beanie",
+    "title": "Sage Wool Crochet Beanie",
+    "description": "A chunky stitch and turned cuff give this hat its shape."
+  },
+  "teak ceremonial mask": {
+    "photo": "ceremonial-mask",
+    "title": "Carved Teak Ceremonial Mask",
+    "description": "The unpainted surface reveals the wood grain and relief carving."
+  },
+  "kaduru devil mask": {
+    "photo": "devil-mask",
+    "title": "Red and Gold Kaduru Devil Mask",
+    "description": "Contrasting painted details accentuate the expressive carving."
+  },
+  "teak elephant figurine": {
+    "photo": "teak-figurine",
+    "title": "Small Teak Elephant Figurine",
+    "description": "A tabletop carving with a warm natural finish."
+  },
+  "ebony elephant statue": {
+    "photo": "ebony",
+    "title": "Ebony Elephant Statue",
+    "description": "A dark, polished surface brings out the sculpted silhouette."
+  },
+  "teak jewellery box": {
+    "photo": "box",
+    "title": "Carved Teak Jewellery Box",
+    "description": "A decorative wooden lid covers a compact storage compartment."
+  },
+  "clay glazed vase": {
+    "photo": "glazed-vase",
+    "title": "Turquoise Glazed Clay Vase",
+    "description": "A glossy blue-green glaze covers the rounded body."
+  },
+  "clay bud vase": {
+    "photo": "bud-vase",
+    "title": "Cream Clay Bud Vase",
+    "description": "A small opening holds a single stem."
+  },
+  "clay flower pot": {
+    "photo": "flower-pot",
+    "title": "Terracotta Clay Flower Pot",
+    "description": "A tapered garden pot with a raised lip, shown planted for scale."
+  },
+  "clay hanging planter": {
+    "photo": "hanging-pot",
+    "title": "Hanging Clay Planter",
+    "description": "Suspension cords hold the terracotta vessel above trailing foliage."
+  },
+  "ceramic dinner plate": {
+    "photo": "plate",
+    "title": "Deep Blue Ceramic Dinner Plate",
+    "description": "A broad glazed surface is framed by a low rim."
+  },
+  "silver lotus earrings": {
+    "photo": "lotus",
+    "title": "Silver Lotus Earrings",
+    "description": "A matching pair with detailed petal shapes."
+  },
+  "gold plated ring": {
+    "photo": "ring",
+    "title": "Gold-plated Band Ring",
+    "description": "A polished band with a clean silhouette."
+  },
+  "silver pearl necklace": {
+    "photo": "silver-pearl",
+    "title": "Silver Chain and Pearl Necklace",
+    "description": "A single pearl accents a fine silver chain."
+  },
+  "brass cuff bracelet": {
+    "photo": "cuff",
+    "title": "Hammered Brass Cuff Bracelet",
+    "description": "A textured open cuff with a gently curved profile."
+  },
+  "cinnamon sticks Ceylon": {
+    "photo": "quills-ceylon",
+    "title": "Thin Ceylon Cinnamon Sticks",
+    "description": "Delicate layers of bark rolled into slender quills."
+  },
+  "cinnamon sticks premium": {
+    "photo": "premium",
+    "title": "Selected Cinnamon Sticks",
+    "description": "A stack of cinnamon rolls with visible curled ends."
+  },
+  "cinnamon quills": {
+    "photo": "quills",
+    "title": "Rolled Cinnamon Quills",
+    "description": "The exposed ends show tightly nested layers of bark."
+  },
+  "cinnamon powder": {
+    "photo": "powder",
+    "title": "Ground Cinnamon Powder",
+    "description": "Finely ground cinnamon for baking and warm drinks."
+  },
+  "cloves whole": {
+    "photo": "cloves",
+    "title": "Whole Dried Cloves",
+    "description": "Dark dried flower buds with distinctive rounded heads."
+  },
+  "green tea loose leaf": {
+    "photo": "leaf",
+    "title": "Long Leaf Green Tea",
+    "description": "Long twisted leaves unfurl as they steep."
+  },
+  "green tea pearls": {
+    "photo": "tea-pearls",
+    "title": "Rolled Green Tea Pearls",
+    "description": "Small pellets of tightly rolled green tea."
+  },
+  "black tea broken pekoe": {
+    "photo": "pekoe",
+    "title": "Broken Pekoe Black Tea",
+    "description": "Small pieces of black tea leaf for a brisk infusion."
+  },
+  "oolong tea": {
+    "photo": "oolong",
+    "title": "Rolled Oolong Tea",
+    "description": "Dark curled tea leaves with a compact rolled shape."
+  },
+  "coconut oil": {
+    "photo": "oil",
+    "title": "Bottled Coconut Oil",
+    "description": "Clear oil in a simple glass bottle."
+  },
+  "aloe gel": {
+    "photo": "gel",
+    "title": "Aloe Gel in a Jar",
+    "description": "A clear gel shown with cut aloe leaves."
+  },
+  "turmeric soap": {
+    "photo": "soap",
+    "title": "Golden Turmeric Soap",
+    "description": "A golden soap bar coloured with turmeric."
+  },
+  "moringa powder organic": {
+    "photo": "moringa",
+    "title": "Ground Moringa Powder",
+    "description": "Finely milled green moringa leaves."
+  },
+  "soy candle": {
+    "photo": "candle",
+    "title": "Soy Candle in a Ceramic Cup",
+    "description": "A small ceramic vessel holds the wax and central wick."
+  },
+  "reed storage basket": {
+    "photo": "storage",
+    "title": "Reed Storage Basket",
+    "description": "A rectangular woven basket for shelf storage."
+  },
+  "cane fruit basket": {
+    "photo": "fruit",
+    "title": "Shallow Cane Fruit Basket",
+    "description": "An open, shallow form for displaying fruit."
+  },
+  "leather travel wallet": {
+    "photo": "travel",
+    "title": "Long Leather Travel Wallet",
+    "description": "An elongated wallet with space for travel documents."
+  }
+}
