@@ -1,0 +1,11 @@
+# Limitations — Member 1 checkpoint
+- No real marketplace, banking, shipping or premium charges; premium trial is simulated.
+- Home, listings, orders, payments and notifications are integration placeholders, not working features yet.
+- Browser voice input is capability-dependent; browser recognition was not tested here.
+- Sinhala and Tamil dictionaries require native-speaker review. Some brand names and technical abbreviations may remain conventional.
+- Five-step registration retains values within the current session of the wizard, not across reloads; the local product queue is Member 2 scope.
+- Basic in-memory authentication throttling is not production-grade. Secure cookies require HTTPS configuration.
+- Payout fields are encrypted on write when configured; sensitive stored values are not returned to the UI. This MVP is not intended for real financial or identity data.
+- No hosted deployment or Docker release yet.
+- Custom UI components were used instead of imported shadcn/ui components; forms use React state and shared Zod schemas rather than React Hook Form controllers.
+- The browser smoke test is supplied but could not execute in this environment because browser binaries were unavailable and download returned HTTP 403.

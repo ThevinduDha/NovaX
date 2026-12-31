@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  phone String @unique
+  passwordHash String
+  role String @default("PRODUCER")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions Session[]
+  profile ProducerProfile?
+  payout PayoutDetails?
+  subscription Subscription?
+  usage UsageCounter[]
+  events AnalysisUsageEvent[]
+}
+model Session {
+  id String @id @default(cuid())
+  userId String
+  tokenHash String @unique
+  expiresAt DateTime
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+model ProducerProfile {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName String
+  businessName String @default("")
+  producerType String
+  craftStory String @default("")
+  whatsapp String @default("")
+  villageTown String
+  postalCode String
+  districtId String
+  provinceId String
+  dispatchAddress String
+  experience Int @default(0)
+  cooperativeName String @default("")
+  preferredLanguage String @default("en")
+  consentTimestamp DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  categories ProducerCategory[]
+}
+model ProducerCategory {
+  id String @id @default(cuid())
+  profileId String
+  categoryId String
+  profile ProducerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  @@unique([profileId, categoryId])
+}
+model PayoutDetails {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountHolder String @default("")
+  bankName String @default("")
+  branchName String @default("")
+  protectedAccountNumber String @default("")
+  protectedNIC String @default("")
+  protectedBusinessRegistrationNumber String @default("")
+}
+model Subscription {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId String @default("free")
+  status String @default("ACTIVE")
+  trialStartedAt DateTime?
+  trialEndsAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model UsageCounter {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  usageMonth String
+  analysesUsed Int @default(0)
+  @@unique([userId, usageMonth])
+}
+model AnalysisUsageEvent {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analysisId String
+  usageMonth String
+  createdAt DateTime @default(now())
+  @@unique([userId, analysisId])
+}
