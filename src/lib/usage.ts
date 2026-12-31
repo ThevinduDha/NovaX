@@ -1,3 +1,4 @@
+import type {Prisma} from '@prisma/client';
 import {db} from './db';
 import {plans,PlanId,monthKey} from './contracts';
 function activePlan(subscription:{planId:string;trialEndsAt:Date|null}|null):PlanId{
@@ -13,12 +14,13 @@ export async function getRemainingAnalyses(userId:string){return (await getMonth
 export async function canAnalyseProduct(userId:string){return (await getRemainingAnalyses(userId))>0;}
 export async function consumeAnalysis(userId:string,analysisId:string){
  if(!analysisId||analysisId.length>200)throw new Error('invalidAnalysis');
- return db.$transaction(async tx=>{
+ return db.$transaction(tx=>consumeInTransaction(tx,userId,analysisId));
+}
+export async function consumeInTransaction(tx:Prisma.TransactionClient,userId:string,analysisId:string){
   const duplicate=await tx.analysisUsageEvent.findUnique({where:{userId_analysisId:{userId,analysisId}}});if(duplicate)return {charged:false};
   const plan=activePlan(await tx.subscription.findUnique({where:{userId}}));const usageMonth=monthKey();
   await tx.usageCounter.upsert({where:{userId_usageMonth:{userId,usageMonth}},create:{userId,usageMonth},update:{}});
   const increment=await tx.usageCounter.updateMany({where:{userId,usageMonth,analysesUsed:{lt:plans[plan].limit}},data:{analysesUsed:{increment:1}}});
   if(!increment.count)throw new Error('quotaExceeded');
   await tx.analysisUsageEvent.create({data:{userId,analysisId,usageMonth}});return {charged:true};
- });
 }
