@@ -20,3 +20,12 @@ Home now supports product drafts and sample market analysis. The original checkp
 - A single server needs persistent SQLite and upload storage. Removed photos are retained on disk to support historical analyses. There is no retention cleanup job.
 - The improvement route validates both identifiers and displays a placeholder. Member 3 must confirm the route. Listing generation, publishing, orders and payments remain outside this implementation.
 - Chromium checks ran for this update. The initial build used Webpack after a worker socket restriction. The v2 matching update passed the default Turbopack build.
+
+## Member 3 update
+
+The improvement placeholder described in the earlier checkpoints has been replaced. The mobile workflow supports improvement selection, draft review, approval, simulated publication and owner-only previews.
+
+- Mock templates use translated wording and facts provided by producers. They do not verify claims or translate free-form text. Review generated copy before approval. No live LLM or marketplace service is connected.
+- Improvement costs and price increases are illustrative estimates. Accepting a suggestion does not perform it. Change source details or photos in Home and reanalyse if needed.
+- Listing edits require a connection. Save before leaving the editor. Stale product revisions require a fresh analysis. Approved listings are immutable in this MVP.
+- Previews and photo links require the producer session. No public storefront, real transactions, order handling, fulfilment or earnings totals are provided.
