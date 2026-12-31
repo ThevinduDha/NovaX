@@ -19,36 +19,14 @@
 .journey [aria-current]{font-weight:bold;color:var(--teal)}
 .journey [aria-current] b{color:white;background:var(--teal)}
 
-/* Keep the wider shell and navigation scoped to comparison results. */
+/* Keep comparisons in the shared mobile shell. */
 .sample-section {margin:28px 0 22px}
 .sample-section h2 {margin-bottom:16px}
 .sample-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 
 @media (max-width: 380px) {
-  .shell:has(.sample-section) .header {
+  .shell:has(.sample-section, .listing-flow) .header {
     flex-wrap: wrap;
-  }
-}
-
-@media (min-width: 720px) {
-  .shell:has(.sample-section),
-  .shell:has(.sample-section) .nav {
-    max-width: 760px;
-  }
-
-  .sample-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .shell:has(.sample-section),
-  .shell:has(.sample-section) .nav {
-    max-width: 1080px;
-  }
-
-  .sample-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -96,3 +74,20 @@ body:has(.sample-dialog[open]) {overflow:hidden}
 .sample-dialog dl div {display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border)}
 .sample-dialog dd {text-align:end;font-weight:bold}
 .sample-dialog .sample-reason {border-radius:12px}
+
+.listing-flow {min-width:0;overflow-wrap:anywhere}
+.listing-flow fieldset,.listing-flow .pair>* {min-width:0}
+.listing-flow .field {display:block;font-weight:600}
+.listing-flow .field :is(input,textarea,select) {display:block;margin-top:6px;font-weight:400}
+.listing-flow .btn {padding-inline:10px;white-space:normal}
+.listing-flow .tag {font-size:16px;max-width:100%;margin:3px}
+.listing-flow .textbtn {display:inline-flex;align-items:center;min-height:48px}
+.listing-flow .journey {font-size:16px}
+.listing-line,.listing-summary {display:flex;align-items:center;gap:12px}
+.listing-line {justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--border)}
+.listing-summary>* {min-width:0}
+.listing-thumb {width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none;background:var(--bg)}
+.listing-photos {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.listing-photos img {width:calc(50% - 5px);aspect-ratio:1;object-fit:contain;border-radius:12px;background:var(--bg)}
+.listing-photos img:first-child {width:100%;aspect-ratio:4/3}
+.listing-price {font-weight:bold;font-size:22px;color:var(--teal)}
