@@ -172,6 +172,7 @@ model PriceAnalysis {
   recommendedMarketplace String
   explanation String
   algorithmVersion String
+  listingDraft ListingDraft?
   createdAt DateTime @default(now())
   matches AnalysisMatch[]
   @@unique([productId,revision])
@@ -187,4 +188,68 @@ model AnalysisMatch {
   reasons String
   @@id([analysisId,listingId])
   @@index([listingId])
+}
+
+// Titles and explanations are dictionary keys shared by all three locales.
+model ImprovementRule {
+  id String @id
+  categoryId String
+  productType String?
+  titleKey String
+  explanationKey String
+  costLKR Float
+  upliftLKR Float
+  premium Boolean
+  displayOrder Int
+  accepted AcceptedImprovement[]
+  @@index([categoryId,displayOrder])
+}
+
+model AcceptedImprovement {
+  draftId String
+  draft ListingDraft @relation(fields:[draftId],references:[analysisId])
+  ruleId String
+  rule ImprovementRule @relation(fields:[ruleId],references:[id])
+  costLKR Float
+  upliftLKR Float
+  detail String @default("")
+  @@id([draftId,ruleId])
+  @@index([ruleId])
+}
+
+// The analysis FK determines both product and producer, including the exact revision.
+model ListingDraft {
+  analysisId String @id
+  analysis PriceAnalysis @relation(fields:[analysisId],references:[id])
+  version Int @default(1)
+  step Int @default(3)
+  priceMode String @default("system")
+  finalPriceLKR Float
+  title String
+  description String
+  tags String
+  marketplace String
+  language String
+  generationMode String @default("manual")
+  accepted AcceptedImprovement[]
+  listing Listing?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([updatedAt])
+}
+
+// The approved draft becomes immutable. It supplies the published content.
+model Listing {
+  id String @id @default(uuid())
+  draftId String @unique
+  draft ListingDraft @relation(fields:[draftId],references:[analysisId])
+  producerName String
+  town String
+  status String @default("LIVE")
+  currency String @default("LKR")
+  approvedAt DateTime
+  publishedAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,publishedAt])
 }
