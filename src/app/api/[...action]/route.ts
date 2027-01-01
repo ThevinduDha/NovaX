@@ -10,6 +10,7 @@ import {protect} from '@/lib/payout';
 import {getMonthlyUsage} from '@/lib/usage';
 import {ZodError} from 'zod';
 import {orderInputSchema,trackingSchema,listOrders,getOrder,createSimulatedOrder,packOrder,handoverOrder,shipOrder,deliverOrder,sendPayment,saveTracking,paymentSummary,notifications,listEligibleListings,markRead,markAllRead} from '@/lib/orders';
+import {ensureDemoData} from '@/lib/demo-data';
 export const runtime='nodejs';
 type Ctx={params:Promise<{action:string[]}>};
 const ok=(data:unknown={})=>NextResponse.json({ok:true,data});
@@ -29,7 +30,7 @@ async function handle(req:NextRequest,ctx:Ctx){
    const passwordHash=await bcrypt.hash(d.contact.password,12);
    const pd=payoutData(d.payout);
    const user=await db.user.create({data:{email:d.contact.email,phone:d.contact.phone,passwordHash,profile:{create:{...profile,consentTimestamp:new Date(),categories:{create:categories.map(categoryId=>({categoryId}))}}},subscription:{create:{}},usage:{create:{usageMonth:monthKey()}},...(Object.values(pd).some(Boolean)?{payout:{create:pd}}:{})}});
-   await createSession(user.id);return ok(await getCurrentUser());
+   await ensureDemoData(user.id);await createSession(user.id);return ok(await getCurrentUser());
   }
   if(action==='auth/login'&&req.method==='POST'){
    const {identifier,password}=await req.json();
@@ -38,6 +39,7 @@ async function handle(req:NextRequest,ctx:Ctx){
    if(limited('l:'+key))return fail('rateLimit',429);
    const user=await db.user.findFirst({where:{OR:[{email:key},{phone:key}]}});
    if(!user||!await bcrypt.compare(password,user.passwordHash))return fail('loginInvalid',401);
+   if(user.role==='PRODUCER')await ensureDemoData(user.id);
    await createSession(user.id);return ok(await getCurrentUser());
   }
   if(action==='auth/me'&&req.method==='GET')return ok(await getCurrentUser());
@@ -46,7 +48,7 @@ async function handle(req:NextRequest,ctx:Ctx){
   const user=await requireAuth();
   if(action==='orders/reviewer/listings'&&req.method==='GET')return ok(await listEligibleListings());
   if(action==='orders/reviewer/create'&&req.method==='POST')return ok(await createSimulatedOrder(orderInputSchema.parse(await req.json())));
-  if(action==='orders'&&req.method==='GET')return ok(await listOrders(user.id));
+  if(action==='orders'&&req.method==='GET'){if(user.role==='PRODUCER')await ensureDemoData(user.id);return ok(await listOrders(user.id));}
   if(action.startsWith('orders/')&&req.method==='GET')return ok(await getOrder(user.role==='REVIEWER'?'*':user.id,action.split('/')[1]));
   if(action.match(/^orders\/[^/]+\/(pack|handover|ship|deliver|pay|tracking)$/)&&req.method==='POST'){
    const [,id,op]=action.split('/');
@@ -57,7 +59,7 @@ async function handle(req:NextRequest,ctx:Ctx){
    if(op==='pay')return ok(await sendPayment(id));
    return ok(await saveTracking(id,trackingSchema.parse(await req.json())));
   }
-  if(action==='payments'&&req.method==='GET')return ok(await paymentSummary(user.id));
+  if(action==='payments'&&req.method==='GET'){if(user.role==='PRODUCER')await ensureDemoData(user.id);return ok(await paymentSummary(user.id));}
   if(action==='notifications'&&req.method==='GET')return ok(await notifications(user.id));
   if(action==='notifications/unread'&&req.method==='GET')return ok({count:await db.notification.count({where:{producerId:user.id,readAt:null}})});
   if(action.match(/^notifications\/[^/]+\/read$/)&&req.method==='POST')return ok(await markRead(user.id,action.split('/')[1]));

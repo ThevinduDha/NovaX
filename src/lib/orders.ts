@@ -20,7 +20,12 @@ function stepRows(status: string, now = new Date()) {
   const index = Math.max(0, orderSteps.indexOf(status as typeof orderSteps[number]));
   return orderSteps.map((step, i) => ({ step, status: i < index || (status === 'COMPLETED' && i <= index) ? 'DONE' : i === index ? 'NOW' : 'NEXT', completedAt: i < index || (status === 'COMPLETED' && i <= index) ? now : null }));
 }
-function view(row: any) { return { ...row, orderDate: row.orderDate.toISOString(), shippingDeadline: row.shippingDeadline.toISOString(), createdAt: row.createdAt.toISOString(), updatedAt: row.updatedAt.toISOString(), steps: row.steps.map((s: any) => ({...s, completedAt: s.completedAt?.toISOString() ?? null})), payment: row.payment ? {...row.payment, createdAt: row.payment.createdAt.toISOString(), sentAt: row.payment.sentAt?.toISOString() ?? null} : null }; }
+function view(row: any) {
+  return { ...row, totalValueUSD: money(row.totalValue / assumptions.rate), unitPriceUSD: money(row.unitPriceSnapshot / assumptions.rate),
+    orderDate: row.orderDate.toISOString(), shippingDeadline: row.shippingDeadline.toISOString(), createdAt: row.createdAt.toISOString(), updatedAt: row.updatedAt.toISOString(),
+    steps: row.steps.map((s: any) => ({...s, completedAt: s.completedAt?.toISOString() ?? null})),
+    payment: row.payment ? {...row.payment, grossAmountUSD: money(row.payment.grossAmount / assumptions.rate), marketplaceFeeUSD: money(row.payment.marketplaceFee / assumptions.rate), shippingDeductionUSD: money(row.payment.shippingDeduction / assumptions.rate), netPayoutUSD: money(row.payment.netPayout / assumptions.rate), createdAt: row.payment.createdAt.toISOString(), sentAt: row.payment.sentAt?.toISOString() ?? null} : null };
+}
 const orderInclude = { steps: { orderBy: { id: 'asc' } }, payment: true } as const;
 async function notify(tx: any, producerId: string, eventType: string, eventKey: string, parameters: Record<string, unknown>, orderId?: string, paymentId?: string) {
   return tx.notification.upsert({ where: { eventKey }, update: {}, create: { producerId, eventType, eventKey, parameters, orderId, paymentId } });
@@ -33,7 +38,9 @@ export async function listOrders(producerId: string) { return (await db.order.fi
 export async function getOrder(producerId: string, id: string) { const row = await db.order.findFirst({ where: { id, ...(producerId === '*' ? {} : {producerId}) }, include: orderInclude }); if (!row) throw Error('notFound'); return view(row); }
 export async function paymentSummary(producerId: string) {
   const rows = await db.payment.findMany({ where: { producerId }, include: { order: { select: { reference: true, productTitleSnapshot: true } }, }, orderBy: { createdAt: 'desc' } });
-  return { totalEarned: money(rows.filter(x => x.status === 'SENT').reduce((s,x) => s+x.netPayout,0)), pending: money(rows.filter(x => x.status === 'PENDING').reduce((s,x) => s+x.netPayout,0)), lastPayment: rows.find(x => x.status === 'SENT')?.netPayout ?? null, payments: rows.map(x => ({...x, createdAt:x.createdAt.toISOString(), sentAt:x.sentAt?.toISOString() ?? null})) };
+  const totalEarned = money(rows.filter(x => x.status === 'SENT').reduce((s,x) => s+x.netPayout,0));
+  const pending = money(rows.filter(x => x.status === 'PENDING').reduce((s,x) => s+x.netPayout,0));
+  return { exchangeRate: assumptions.rate, totalEarned, totalEarnedUSD: money(totalEarned / assumptions.rate), pending, pendingUSD: money(pending / assumptions.rate), marketplaceFees: money(rows.reduce((s,x) => s+x.marketplaceFee,0)), marketplaceFeesUSD: money(rows.reduce((s,x) => s+x.marketplaceFee,0) / assumptions.rate), lastPayment: rows.find(x => x.status === 'SENT')?.netPayout ?? null, payments: rows.map(x => ({...x, grossAmountUSD: money(x.grossAmount / assumptions.rate), marketplaceFeeUSD: money(x.marketplaceFee / assumptions.rate), shippingDeductionUSD: money(x.shippingDeduction / assumptions.rate), netPayoutUSD: money(x.netPayout / assumptions.rate), createdAt:x.createdAt.toISOString(), sentAt:x.sentAt?.toISOString() ?? null})) };
 }
 export async function notifications(producerId: string) { return db.notification.findMany({ where: { producerId }, orderBy: { createdAt: 'desc' }, take: 100 }); }
 export async function createSimulatedOrder(input: z.infer<typeof orderInputSchema>) {
