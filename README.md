@@ -4,13 +4,14 @@
 
 ## CeylonBridge.lk
 
-CeylonBridge.lk is a mobile-first portal for Sri Lankan producers who want to sell their products abroad. The current implementation covers producer accounts, profile management, product drafts, illustrative market analysis and simulated listing publication.
+CeylonBridge.lk is a mobile-first portal for Sri Lankan producers who want to sell their products abroad. The current implementation covers producer accounts, profile management, product drafts, illustrative market analysis, simulated listing publication, and simulated order, shipping, payment, and notification workflows.
 
 - Choose English, Sinhala, or Tamil and complete a five-step producer registration.
 - Sign in by email or Sri Lankan mobile number, edit the producer profile, and sign out.
 - View the analysis allowance on the dashboard, compare plans, and start a one-time simulated Starter or Premium trial.
 - Add up to three photos, save a product and check sample international prices, fees, profit and simulated demand. See [Member 2 implementation](docs/submission-4/MEMBER_2_IMPLEMENTATION.md).
 - Optionally record fictional payout details. An encryption key is required to accept sensitive account or identity fields.
+- Reviewers can create demo orders against approved live listings; producers can pack and hand over orders, track simulated delivery, and view simulated payouts and notifications.
 
 ## Technology and prerequisites
 
@@ -47,6 +48,24 @@ npm run dev -- --hostname 127.0.0.1 --port 3000
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). If the port is occupied, change `--port 3000` and use the same port in your browser and test `BASE_URL`.
 
 `npm ci` installs the locked packages and generates Prisma Client. `db:setup` uses `prisma db push` to create or update the local schema. The default database is `prisma/dev.db`. This checkpoint has no migration history. `db:seed` adds the fictional producer and reviewer fixtures defined in [the seed script](seed/seed.cjs). Use those fixtures locally or register a new fictional producer through the app. Keep the seed accounts out of hosted provisioning.
+
+### Docker
+
+Run `docker compose up --build`. The image uses Node 22.18.0, installs OpenSSL for Prisma in both stages, runs Prisma schema synchronization and the idempotent fictional seed, and persists `/app/data/dev.db` and uploads in named volumes. Docker build and startup were verified successfully on Windows Docker Desktop.
+
+To start the application:
+
+```powershell
+docker compose up --build
+```
+
+The application is available at [http://127.0.0.1:3000](http://127.0.0.1:3000). Stop it with `Ctrl+C` without deleting persistent data, then restart and verify persistence with:
+
+```powershell
+docker compose up
+```
+
+Browser testing confirmed the application works on port 3000, and saved data, SQLite records, demo seed data, and product uploads persisted after the container restart.
 
 ### Environment configuration
 
@@ -109,7 +128,7 @@ Next.js renders the pages and serves the JSON API in the same Node.js process. T
 
 ## Known limitations and pending features
 
-- The dashboard shows quota and product intake. Prices use sample data. Listing generation uses local mock templates and publishing is simulated. Orders, payments, and notifications are pending or shown as placeholders. Plan trials are simulated.
+- Prices, listings, orders, shipping, payments, and notifications are simulated. No marketplace checkout, courier integration, or bank transfer is performed.
 - Registration state lasts while navigating the wizard. Reloading clears unfinished registration. Speech recognition depends on browser support, and Sinhala and Tamil wording still needs native-speaker review.
 - The test setup uses local SQLite and in-process login throttling. A hosted demo needs persistent storage and HTTPS configuration.
 - Phase 2 found that malformed JSON returns HTTP 500 and that unlimited plan tips serialize as `null`. In both Phase 2 and the NovaX clean install, the first Windows `db:setup` attempt exited with a blank schema-engine error. The same command succeeded on a retry with temporary `RUST_LOG=info` and `DEBUG=prisma:*` in a local development shell. Retry setup before seeding if this recurs. The cause remains unconfirmed.
