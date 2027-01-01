@@ -210,7 +210,11 @@ module.exports = async (db) =>
   );
 module.exports.rows = rows;
 if (require.main === module) {
-  process.loadEnvFile('.env');
+  const fs = require('node:fs');
+  if (typeof process.loadEnvFile === 'function' && fs.existsSync('.env'))
+    process.loadEnvFile('.env');
+  if (!process.env.DATABASE_URL)
+    throw new Error('DATABASE_URL is required before initializing Prisma');
   const db = new (require('@prisma/client').PrismaClient)();
   module.exports(db).finally(() => db.$disconnect());
 }

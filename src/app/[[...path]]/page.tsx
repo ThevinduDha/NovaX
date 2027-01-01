@@ -20,6 +20,7 @@ export default async function Page({
   if (user && ['welcome', 'login', 'registration'].includes(route))
     redirect('/home');
   let listing;
+  const orderId = route === 'orders' && path.length > 1 ? path[1] : undefined;
   if (route === 'm' || (route === 'listings' && path.length > 1)) {
     const preview = route === 'm';
     const id = path[preview ? 2 : 1];
@@ -59,7 +60,8 @@ export default async function Page({
       route={route}
       handoff={handoff}
       listing={listing}
-      initialUser={JSON.parse(JSON.stringify(user))}
+    initialUser={JSON.parse(JSON.stringify(user))}
+    orderId={orderId}
     />
   );
 }

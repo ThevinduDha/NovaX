@@ -1,0 +1,6 @@
+Member 4 demo flow:
+1. Sign in as reviewer@demo.example / DemoOnly!26 and open Orders.
+2. Select the approved Handwoven Demo Basket listing, enter a fictional country and create an order.
+3. Sign in as producer@demo.example / DemoOnly!26. Open Orders, mark it packed, save a fictional tracking number, and hand it over.
+4. Return to reviewer and simulate international shipping, delivery, and payment.
+5. Return to producer to show tracking, payment summary, listing totals, and notifications.

@@ -68,6 +68,9 @@ export type PublishedListing = {
   town: string;
   exchangeRate: number;
   language: string;
+  soldCount?: number;
+  totalEarned?: number;
+  pendingEarnings?: number;
 };
 export type Saved = {
   productId: string;
