@@ -9,6 +9,7 @@ import {normalizePhone,languages,plans,monthKey} from '@/lib/contracts';
 import {protect} from '@/lib/payout';
 import {getMonthlyUsage} from '@/lib/usage';
 import {ZodError} from 'zod';
+import {orderInputSchema,trackingSchema,listOrders,getOrder,createSimulatedOrder,packOrder,handoverOrder,shipOrder,deliverOrder,sendPayment,saveTracking,paymentSummary,notifications,listEligibleListings,markRead,markAllRead} from '@/lib/orders';
 export const runtime='nodejs';
 type Ctx={params:Promise<{action:string[]}>};
 const ok=(data:unknown={})=>NextResponse.json({ok:true,data});
@@ -43,6 +44,24 @@ async function handle(req:NextRequest,ctx:Ctx){
   if(action==='auth/logout'&&req.method==='POST'){await logout();return ok();}
   if(['listing-drafts','listings','m'].includes(action.split('/')[0]))return ok(await listingApi(req,action));
   const user=await requireAuth();
+  if(action==='orders/reviewer/listings'&&req.method==='GET')return ok(await listEligibleListings());
+  if(action==='orders/reviewer/create'&&req.method==='POST')return ok(await createSimulatedOrder(orderInputSchema.parse(await req.json())));
+  if(action==='orders'&&req.method==='GET')return ok(await listOrders(user.id));
+  if(action.startsWith('orders/')&&req.method==='GET')return ok(await getOrder(user.role==='REVIEWER'?'*':user.id,action.split('/')[1]));
+  if(action.match(/^orders\/[^/]+\/(pack|handover|ship|deliver|pay|tracking)$/)&&req.method==='POST'){
+   const [,id,op]=action.split('/');
+   if(op==='pack')return ok(await packOrder(id));
+   if(op==='handover')return ok(await handoverOrder(id));
+   if(op==='ship')return ok(await shipOrder(id));
+   if(op==='deliver')return ok(await deliverOrder(id));
+   if(op==='pay')return ok(await sendPayment(id));
+   return ok(await saveTracking(id,trackingSchema.parse(await req.json())));
+  }
+  if(action==='payments'&&req.method==='GET')return ok(await paymentSummary(user.id));
+  if(action==='notifications'&&req.method==='GET')return ok(await notifications(user.id));
+  if(action==='notifications/unread'&&req.method==='GET')return ok({count:await db.notification.count({where:{producerId:user.id,readAt:null}})});
+  if(action.match(/^notifications\/[^/]+\/read$/)&&req.method==='POST')return ok(await markRead(user.id,action.split('/')[1]));
+  if(action==='notifications/read-all'&&req.method==='POST')return ok(await markAllRead(user.id));
   if(['products','analyses'].includes(action.split('/')[0])){
    const owner=req.headers.get('X-Producer-Id');
    if((owner&&owner!==user.id)||user.role!=='PRODUCER')return fail('forbidden',403);
@@ -81,7 +100,7 @@ async function handle(req:NextRequest,ctx:Ctx){
   if(e instanceof SyntaxError)return fail('invalid');
   if(code==='P2025')return fail('stale',409);
   if(['analysisChanged','publishedAlready','stale'].includes(msg))return fail(msg,409);
-  if(msg==='listingInvalid'||msg==='rulesMissing')return fail(msg);
+  if(['listingInvalid','rulesMissing','invalidTransition'].includes(msg))return fail(msg,409);
   if(msg==='notFound')return fail(msg,404);
   if(['quotaExceeded','badPhoto','noSamples'].includes(msg))return fail(msg,400);
   if(msg==='unauthorized')return fail(msg,401);
