@@ -222,6 +222,9 @@ function List({ data, t, lang }: { data: Dashboard; t: T; lang: Language }) {
                 {row.marketplace}
                 <span className="tag">✓ {t('liveStatus')}</span>
               </div>
+              <div className="listing-line"><span>{t('soldCount')}</span><strong>{row.soldCount ?? 0}</strong></div>
+              <div className="listing-line"><span>{t('totalEarned')}</span><strong>Rs {(row.totalEarned ?? 0).toLocaleString()}</strong></div>
+              {(row.pendingEarnings ?? 0) > 0 && <div className="listing-line"><span>{t('pendingPayment')}</span><strong>Rs {row.pendingEarnings?.toLocaleString()}</strong></div>}
               <a className="btn" href={'/listings/' + row.listingId}>
                 {t('viewListing')}
               </a>

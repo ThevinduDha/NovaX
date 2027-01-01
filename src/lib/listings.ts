@@ -79,6 +79,16 @@ export async function getPublishedListings(): Promise<PublishedListing[]> {
 }
 async function dashboard(producerId: string): Promise<Dashboard> {
   const listed = await getPublishedListings();
+  const orderRows = await db.order.findMany({ where: { producerId }, select: { listingId: true, quantity: true, status: true, payment: { select: { status: true, netPayout: true } } } });
+  const stats = new Map<string, { soldCount:number; totalEarned:number; pendingEarnings:number }>();
+  for (const row of orderRows) {
+    const current = stats.get(row.listingId) ?? { soldCount: 0, totalEarned: 0, pendingEarnings: 0 };
+    if (['DELIVERED','COMPLETED'].includes(row.status)) current.soldCount += row.quantity;
+    if (row.payment?.status === 'SENT') current.totalEarned += row.payment.netPayout;
+    if (row.payment?.status === 'PENDING') current.pendingEarnings += row.payment.netPayout;
+    stats.set(row.listingId, current);
+  }
+  for (const row of listed) Object.assign(row, stats.get(row.listingId) ?? { soldCount: 0, totalEarned: 0, pendingEarnings: 0 });
   const rows = await db.priceAnalysis.findMany({
     where: { producerId },
     include: {
