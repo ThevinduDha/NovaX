@@ -1,6 +1,9 @@
 const {PrismaClient}=require('@prisma/client');
 const bcrypt=require('bcryptjs');
-require('node:process').loadEnvFile?.('.env');
+const fs=require('node:fs');
+const {loadEnvFile}=require('node:process');
+if(typeof loadEnvFile==='function'&&fs.existsSync('.env')) loadEnvFile('.env');
+if(!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required before initializing Prisma');
 const db=new PrismaClient();
 async function main(){
  await require("./comparables.cjs")(db);

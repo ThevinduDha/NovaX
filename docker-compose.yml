@@ -1,0 +1,16 @@
+services:
+  ceylonbridge:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: file:/app/data/dev.db
+      SECURE_COOKIES: "false"
+    volumes:
+      - ceylonbridge-db:/app/data
+      - ceylonbridge-uploads:/app/product-uploads
+volumes:
+  ceylonbridge-db:
+  ceylonbridge-uploads:
