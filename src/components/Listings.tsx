@@ -184,18 +184,14 @@ function List({ data, t, lang }: { data: Dashboard; t: T; lang: Language }) {
       )}
       {saved
         ? data.saved.map((row) => (
-            <article className="card" key={row.analysisId}>
+            <article className="card" key={row.analysisId ?? row.productId}>
               <div className="listing-summary">
                 <Thumb photo={row.photo} />
                 <div>
-                  <h2>{row.title}</h2>
+                  <h2>{row.title || t('untitled')}</h2>
                   {t('step')} {row.step} ·{' '}
                   {t(
-                    row.step === 2
-                      ? 'check'
-                      : row.step === 3
-                        ? 'improve'
-                        : 'review',
+                    ['details', 'check', 'improve', 'review'][row.step - 1],
                   )}
                 </div>
               </div>
@@ -203,7 +199,14 @@ function List({ data, t, lang }: { data: Dashboard; t: T; lang: Language }) {
               {row.stale && (
                 <p className="notice warning">{t('analysisChanged')}</p>
               )}
-              <a className="btn" href={row.stale ? '/home' : url(row)}>
+              <a
+                className="btn"
+                href={
+                  row.analysisId === null
+                    ? '/home?productId=' + row.productId
+                    : row.stale ? '/home' : url(row)
+                }
+              >
                 {t(row.stale ? 'home' : 'resumeListing')}
               </a>
             </article>
@@ -509,7 +512,7 @@ function Editor({ initial, t }: { initial: Workspace; t: T }) {
           </div>
         )}
         <div className="card">
-          <h2>{t('finalPrice')}</h2>
+          <h2>{t('finalPriceHeading')}</h2>
           {line('originalPriceLKR', p.originalPriceLKR)}
           {line('marketPrice', p.recommendedPriceLKR)}
           {line('extraCost', totals.cost)}

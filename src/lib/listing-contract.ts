@@ -74,13 +74,13 @@ export type PublishedListing = {
 };
 export type Saved = {
   productId: string;
-  analysisId: string;
   title: string;
   photo: Photo | null;
-  step: number;
   updatedAt: string;
-  stale: boolean;
-};
+} & (
+  | { analysisId: null; step: 1; stale: false }
+  | { analysisId: string; step: number; stale: boolean }
+);
 export type Dashboard = { listed: PublishedListing[]; saved: Saved[] };
 
 export function rulesFor(

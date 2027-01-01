@@ -17,7 +17,7 @@ try {
   await page.goto(url + '/login');
   await page.locator('#identifier').fill('producer@demo.example');
   await page.locator('#password').fill('DemoOnly!26');
-  await page.getByRole('button', { name: 'Log in' }).click();
+  await page.getByRole('button', { name: 'Log In' }).click();
   await page.waitForURL('**/home');
   await page.locator('#title').fill('Green tea');
   await page.locator('#categoryId').selectOption('tea');
@@ -40,15 +40,15 @@ try {
     .last()
     .setInputFiles({ name: 'tea.png', mimeType: 'image/png', buffer });
   await page.getByRole('button', { name: 'Remove photo' }).waitFor();
-  await page.getByRole('button', { name: 'Check price' }).click();
+  await page.getByRole('button', { name: 'Check Price' }).click();
   await page.getByText(/Costs exceed/).waitFor();
   assert.ok(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
-  await page.getByRole('link', { name: 'Improve the listing' }).click();
-  await page.getByRole('heading', { name: 'Ways to earn more' }).waitFor();
+  await page.getByRole('link', { name: 'Improve the Listing' }).click();
+  await page.getByRole('heading', { name: 'Ways to Earn More' }).waitFor();
   await page.getByRole('heading', { name: 'Green tea', exact: true }).waitFor();
   assert.match(page.url(), /improvements\/.+\?analysisId=.+/);
   await page.getByRole('link', { name: 'Back' }).click();
@@ -67,7 +67,7 @@ try {
   await page.locator('#description').fill('Handmade batik');
   await page.locator('#categoryId').selectOption('batik');
   await page.locator('#materials').fill('Cotton');
-  const check = page.getByRole('button', { name: 'Check price' });
+  const check = page.getByRole('button', { name: 'Check Price' });
   const back = page.getByRole('button', { name: 'Back' });
   await check.click();
   await page.locator('article').first().waitFor();
@@ -134,7 +134,7 @@ try {
   await page.locator('#title').fill('Cotton Batik Umbrella');
   await check.click();
   await page.getByText(/No suitable direct matches/).waitFor();
-  assert.equal(await page.getByText('Suggested price').count(), 0);
+  assert.equal(await page.getByText('Suggested Price').count(), 0);
   console.log('PASS mobile offline draft, sync, loss warning and handoff');
 } finally {
   await browser.close();

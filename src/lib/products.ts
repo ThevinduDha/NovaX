@@ -24,7 +24,7 @@ const include = {
     take: 1,
   },
 } as const;
-function photo({ id, productId, mimeType, displayOrder }: ProductPhoto) {
+export function photo({ id, productId, mimeType, displayOrder }: ProductPhoto) {
   return {
     id,
     url: '/api/products/' + productId + '/photos/' + id,

@@ -145,15 +145,87 @@ export function Field({
     </div>
   );
 }
-export function Select({
-  name,
-  value,
-  options,
-  onChange,
-  t,
-  error,
-  searchable = false,
-}: {
+function LocationSelect({ name, value, options, onChange, t }: SelectProps) {
+  const [query, setQuery] = useState<string | null>(null);
+  const [active, setActive] = useState(0);
+  const open = query !== null;
+  const matches = options.filter((id) =>
+    t(id).toLowerCase().includes(query?.trim().toLowerCase() ?? ''),
+  );
+  const listId = name + '-options';
+  const selected = matches[active];
+  function show() {
+    setQuery('');
+    setActive(Math.max(0, options.indexOf(value)));
+  }
+  function choose(id: string) {
+    if (id !== value) onChange(id);
+    setQuery(null);
+  }
+  useEffect(() => {
+    if (open && selected) {
+      document.getElementById(listId + '-' + selected)?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [open, selected, listId]);
+
+  return (
+    <div className="location-select">
+      <input
+        id={name}
+        role="combobox"
+        autoComplete="off"
+        aria-autocomplete="list"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-activedescendant={open && selected ? listId + '-' + selected : undefined}
+        disabled={!options.length}
+        placeholder={t(open ? 'search' : 'select')}
+        value={query ?? (value ? t(value) : '')}
+        onFocus={show}
+        onClick={() => { if (!open) show(); }}
+        onBlur={() => setQuery(null)}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setActive(0);
+        }}
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing) return;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!open) show();
+            else if (matches.length) {
+              const delta = e.key === 'ArrowDown' ? 1 : -1;
+              setActive((active + delta + matches.length) % matches.length);
+            }
+          } else if (open && e.key === 'Enter') {
+            e.preventDefault();
+            if (selected) choose(selected);
+          } else if (e.key === 'Escape') setQuery(null);
+        }}
+      />
+      {open && (
+        <div className="location-options" id={listId} role="listbox" aria-label={t(name)}>
+          {matches.map((id) => (
+            <div
+              key={id}
+              id={listId + '-' + id}
+              role="option"
+              aria-selected={id === value}
+              className={id === selected ? 'active' : ''}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => choose(id)}
+            >
+              {t(id)}
+            </div>
+          ))}
+          {!matches.length && <div role="status">{t('noMatches')}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type SelectProps = {
   name: string;
   value: string;
   options: readonly string[];
@@ -161,38 +233,27 @@ export function Select({
   t: T;
   error?: string;
   searchable?: boolean;
-}) {
-  const [q, setQ] = useState('');
+};
+
+export function Select(props: SelectProps) {
+  const { name, value, options, onChange, t, error, searchable } = props;
   return (
     <div className="field">
       <label htmlFor={name}>
         {t(name)} ({t('required')})
       </label>
-      {searchable && (
-        <input
-          aria-label={t('search') + ' ' + t(name)}
-          placeholder={t('search')}
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          style={{ marginBottom: 7 }}
-        />
-      )}
-      <select
-        id={name}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-      >
-        <option value="">{t('select')}</option>
-        {options
-          .filter(
-            (v) => v === value || t(v).toLowerCase().includes(q.toLowerCase()),
-          )
-          .map((v) => (
+      {searchable ? (
+        <LocationSelect {...props} />
+      ) : (
+        <select id={name} value={value} onChange={(e) => onChange(e.target.value)}>
+          <option value="">{t('select')}</option>
+          {options.map((v) => (
             <option key={v} value={v}>
               {t(v === 'home' ? 'homeProducer' : v)}
             </option>
           ))}
-      </select>
+        </select>
+      )}
       {error && <p className="error">{t(error)}</p>}
     </div>
   );

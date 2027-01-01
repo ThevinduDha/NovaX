@@ -42,7 +42,7 @@ try {
   await page.goto(base + '/login');
   await page.locator('#identifier').fill('producer@demo.example');
   await page.locator('#password').fill('DemoOnly!26');
-  await button('Log in').click();
+  await button('Log In').click();
   await page.waitForURL('**/home');
   await page.locator('#title').fill('Cotton Batik Saree');
   await page.locator('#categoryId').selectOption('batik');
@@ -63,9 +63,18 @@ try {
         .toBuffer(),
     });
   await button('Remove photo').waitFor();
-  await button('Check price').click();
-  await link('Improve the listing').click();
-  await heading('Ways to earn more');
+  await button('Save draft').click();
+  await page.getByText('Draft saved to your account.').waitFor();
+  await link('Listings').click();
+  await page.getByRole('button', { name: /Saved/ }).click();
+  const draft = page.locator('article').filter({ hasText: 'Cotton Batik Saree' }).first();
+  await draft.locator('img').waitFor();
+  await draft.getByRole('link', { name: 'Resume Editing' }).click();
+  await button('Remove photo').waitFor();
+  assert.equal(await page.locator('#title').inputValue(), 'Cotton Batik Saree');
+  await button('Check Price').click();
+  await link('Improve the Listing').click();
+  await heading('Ways to Earn More');
   await layout();
   await button('Accept').click();
   await page.getByLabel(/Confirmed details/).fill('5.5 metres');
@@ -96,12 +105,14 @@ try {
     .getByRole('link')
     .click();
   await heading('Review');
+  const publishedReady = page.waitForResponse((res) => res.url().endsWith('/api/usage'));
   await button('Approve and publish').click();
-  await heading('Listing published');
+  await publishedReady;
+  await heading('Listing Published');
   await layout();
   const [popup] = await Promise.all([
     page.waitForEvent('popup'),
-    link('Marketplace preview').click(),
+    link('Marketplace Preview').click(),
   ]);
   await popup.getByText(/Simulated marketplace preview/).waitFor();
   assert.match(popup.url(), /\/m\/ebay\//);
@@ -113,8 +124,8 @@ try {
   await link('Listings').click();
   await page.getByText('Indigo saree').first().waitFor();
   await layout();
-  await link('View listing').click();
-  await heading('Listing published');
+  await link('View Listing').click();
+  await heading('Listing Published');
   console.log(
     'PASS product photo through review, saved draft, approval, dashboard, new-tab preview and 12 locale/viewport combinations per screen',
   );

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { Prisma } from '@prisma/client';
 import { db } from './db';
 import { requireRole } from './auth';
-import { getAnalysedProduct } from './products';
+import { getAnalysedProduct, photo } from './products';
 import { getCurrentPlan } from './usage';
 import { languages } from './contracts';
 import type { Photo } from './product-contract';
@@ -98,7 +98,28 @@ async function dashboard(producerId: string): Promise<Dashboard> {
     orderBy: { createdAt: 'desc' },
   });
   const seen = new Set<string>();
-  const saved: Dashboard['saved'] = [];
+  const drafts = await db.product.findMany({
+    where: { producerId, status: 'draft', analyses: { none: {} } },
+    select: {
+      id: true,
+      title: true,
+      updatedAt: true,
+      photos: {
+        where: { removed: false },
+        orderBy: { displayOrder: 'asc' },
+        take: 1,
+      },
+    },
+  });
+  const saved: Dashboard['saved'] = drafts.map((p) => ({
+    productId: p.id,
+    analysisId: null,
+    title: p.title,
+    photo: p.photos[0] ? photo(p.photos[0]) : null,
+    step: 1,
+    updatedAt: p.updatedAt.toISOString(),
+    stale: false,
+  }));
   for (const a of rows) {
     const d = a.listingDraft;
     if (!d && seen.has(a.productId)) continue;

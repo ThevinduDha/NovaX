@@ -6,6 +6,12 @@ describe('shared contracts',()=>{
  it('normalizes local phone numbers',()=>{expect(normalizePhone('0771234567')).toBe('+94771234567');expect(normalizePhone('+94 771 234 567')).toBe('+94771234567')});
  it('uses Sri Lanka calendar month',()=>expect(monthKey(new Date('2026-12-31T19:00:00Z'))).toBe('2027-01'));
  it('contains 25 districts and nine categories',()=>{expect(Object.values(provinceDistricts).flat()).toHaveLength(25);expect(categories).toHaveLength(9);expect(plans.free.limit).toBe(10)});
+ it('provides the free plan button label in every language',()=>{
+  for(const dictionary of Object.values(dictionaries)){
+   expect(dictionary.continueFree).toBeTruthy();
+   expect(dictionary.continueFree).not.toBe(dictionary.serverError);
+  }
+ });
  it('has identical translation keys',()=>{expect(Object.keys(dictionaries.si)).toEqual(Object.keys(dictionaries.en));expect(Object.keys(dictionaries.ta)).toEqual(Object.keys(dictionaries.en))});
 });
 describe('validation',()=>{

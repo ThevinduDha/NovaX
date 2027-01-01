@@ -113,7 +113,9 @@ export default function Market({
   const prefix = 'cb.product.' + owner + '.';
   const item = items.find((i) => i.id === form.id);
   async function refresh() {
-    list(await api('products'));
+    const products: Item[] = await api('products');
+    list(products);
+    return products;
   }
   async function run(work: () => Promise<void>) {
     wait(true);
@@ -156,7 +158,12 @@ export default function Market({
     function reconnect() {
       if (!navigator.onLine) return;
       void run(async () => {
-        await refresh();
+        const products = await refresh();
+        const productId = new URLSearchParams(location.search).get('productId');
+        const selected = products.find((p) => p.id === productId);
+        if (selected) {
+          set((current) => current.id ? current : edit(selected));
+        }
         let failed: unknown;
         for (const f of queued()) {
           try {
