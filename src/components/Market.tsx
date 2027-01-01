@@ -440,7 +440,6 @@ export default function Market({
                     {...{ name, t, lang }}
                     value={form[name]}
                     error={errors[name]}
-                    voice={name === 'description' || name === 'materials'}
                     kind={
                       name.endsWith('LKR')
                         ? 'number'
